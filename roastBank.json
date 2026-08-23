@@ -1,0 +1,158 @@
+{
+  "career": {
+    "beta": [
+      { "rival": "Already Assistant Vice President at 26", "you": "Still '{job}' — sunte hain wahan promotion bhi milta hai, {addr}." },
+      { "rival": "Cracked UPSC on the first attempt", "you": "Still '{job}' and asking papa for petrol money" },
+      { "rival": "Runs his own startup, just filed for Series A", "you": "Still '{job}' and your LinkedIn bio says 'exploring opportunities'" },
+      { "rival": "Software Architect at Google, drawing crores", "you": "Still '{job}', but hey, at least the WiFi is fast at home" },
+      { "rival": "Got transferred to the US office within a year", "you": "Still '{job}', still asking mummy what's for dinner" },
+      { "rival": "CA, cleared in the first attempt, works at a Big 4", "you": "Still '{job}' and you call spreadsheets 'finance experience'" }
+    ],
+    "beti": [
+      { "rival": "Already Director at 26, own team of 40", "you": "Still '{job}' — sunte hain wahan promotion bhi milta hai, {addr}." },
+      { "rival": "Cracked UPSC, AIR under 50", "you": "Still '{job}' and asking papa for petrol money" },
+      { "rival": "Runs her own startup, just raised funding", "you": "Still '{job}' and your Instagram bio says 'entrepreneur (soon)'" },
+      { "rival": "Senior Engineer at Google, drawing crores", "you": "Still '{job}', but hey, at least the WiFi is fast at home" },
+      { "rival": "Settled abroad within a year of joining", "you": "Still '{job}', still asking mummy what's for dinner" },
+      { "rival": "CA, cleared in the first attempt, works at a Big 4", "you": "Still '{job}' and you call spreadsheets 'finance experience'" }
+    ]
+  },
+  "ageAchievement": {
+    "beta": {
+      "under25": [
+        { "rival": "Had his own startup by 22", "you": "You are {age} and still figuring out what 'apply for internship' means on LinkedIn" },
+        { "rival": "Cleared JEE, now at IIT on a scholarship", "you": "You are {age} and your biggest achievement this year is finishing a Netflix series" },
+        { "rival": "Already has a car of his own", "you": "You are {age} and still asking papa for petrol money" },
+        { "rival": "Got placed with a package in double-digit LPA", "you": "You are {age} and your CTC is 'still negotiating'" },
+        { "rival": "Published a research paper at 23", "you": "You are {age} and your last WhatsApp status was a meme" }
+      ],
+      "25to32": [
+        { "rival": "By {age}, had a flat, a car, and two promotions", "you": "You have a Swiggy Gold membership and a plant you're pretty sure is dying" },
+        { "rival": "Already Team Lead, managing 10 people", "you": "You are {age} and still can't manage your own sleep schedule" },
+        { "rival": "Bought a house in Gurgaon, no loan", "you": "You are {age} and your rent is still 'split with 2 roommates'" },
+        { "rival": "Got an MBA from ISB, doubled his salary", "you": "You are {age} and still deciding whether to 'upskill'" },
+        { "rival": "Runs marathons and a side business", "you": "You are {age} and ran out of breath climbing one flight of stairs" }
+      ],
+      "33plus": [
+        { "rival": "Was settled with kids in school by {age}", "you": "Your mother still asks 'beta shaadi kab karoge' every Diwali" },
+        { "rival": "Bought a second house as investment", "you": "You are {age} and still figuring out SIPs from YouTube videos" },
+        { "rival": "Became VP before turning 35", "you": "You are {age} and still waiting for your 'annual increment email'" },
+        { "rival": "Sends his parents on a foreign trip every year", "you": "You are {age} and you sent your parents a WhatsApp forward this year" },
+        { "rival": "Retired his father from work entirely", "you": "You are {age} and you still ask your father for 'a little help this month'" }
+      ]
+    },
+    "beti": {
+      "under25": [
+        { "rival": "Had her own startup by 22", "you": "You are {age} and still figuring out what 'apply for internship' means on LinkedIn" },
+        { "rival": "Cleared JEE, now at IIT on a scholarship", "you": "You are {age} and your biggest achievement this year is finishing a Netflix series" },
+        { "rival": "Already has a car of her own", "you": "You are {age} and still asking papa for petrol money" },
+        { "rival": "Got placed with a package in double-digit LPA", "you": "You are {age} and your CTC is 'still negotiating'" },
+        { "rival": "Published a research paper at 23", "you": "You are {age} and your last WhatsApp status was a meme" }
+      ],
+      "25to32": [
+        { "rival": "By {age}, had a flat, a car, and two promotions", "you": "You have a Swiggy Gold membership and a plant you're pretty sure is dying" },
+        { "rival": "Already Team Lead, managing 10 people", "you": "You are {age} and still can't manage your own sleep schedule" },
+        { "rival": "Bought a house in Gurgaon, no loan", "you": "You are {age} and your rent is still 'split with 2 roommates'" },
+        { "rival": "Got an MBA from ISB, doubled her salary", "you": "You are {age} and still deciding whether to 'upskill'" },
+        { "rival": "Runs marathons and a side business", "you": "You are {age} and ran out of breath climbing one flight of stairs" }
+      ],
+      "33plus": [
+        { "rival": "Was settled with kids in school by {age}", "you": "Your mother still asks 'beta shaadi kab karoge' every Diwali" },
+        { "rival": "Bought a second house as investment", "you": "You are {age} and still figuring out SIPs from YouTube videos" },
+        { "rival": "Became VP before turning 35", "you": "You are {age} and still waiting for your 'annual increment email'" },
+        { "rival": "Sends her parents on a foreign trip every year", "you": "You are {age} and you sent your parents a WhatsApp forward this year" },
+        { "rival": "Retired her father from work entirely", "you": "You are {age} and you still ask your father for 'a little help this month'" }
+      ]
+    }
+  },
+  "maritalStatus": {
+    "beta": {
+      "single": [
+        { "rival": "Already married with a kid on the way", "you": "still 'not ready' according to your bio" },
+        { "rival": "Had an arranged marriage, a love marriage, and a big fat wedding — somehow, all at once", "you": "your dating app bio says 'ambivert who loves travel'" },
+        { "rival": "Wife runs a business, in-laws love him", "you": "your mother has already shortlisted 4 biodatas for you" },
+        { "rival": "Got married and moved into his own flat", "you": "you still share a room with your childhood cricket posters" },
+        { "rival": "Honeymooned in Switzerland", "you": "your last trip was a solo Swiggy order at 2am" }
+      ],
+      "relationship": [
+        { "rival": "Engaged, wedding card already printed", "you": "still hasn't told your parents you're 'seeing someone'" },
+        { "rival": "Girlfriend turned fiancée turned wife, all in one year", "you": "still deciding on a 'DP-worthy' anniversary post" },
+        { "rival": "Meeting her parents was basically a formality — they already loved him", "you": "you're still working up the courage to add her on Instagram" },
+        { "rival": "Planning a destination wedding", "you": "still splitting the Zomato bill 'equally, obviously'" },
+        { "rival": "In-laws already call him 'beta'", "you": "your parents still call your partner 'that friend'" }
+      ],
+      "married": [
+        { "rival": "Married, and his wife already runs the household budget better than a CA", "you": "you still ask your mother 'where do socks go missing'" },
+        { "rival": "One year married, already planning kid number one", "you": "you're one year into 'let's see how things go'" },
+        { "rival": "In-laws visit every weekend, happily", "you": "your in-laws-to-be haven't even been mentioned yet" },
+        { "rival": "Anniversary trip to Bali, every year", "you": "your idea of an anniversary is remembering the date" },
+        { "rival": "His wife's family calls him the 'perfect son-in-law'", "you": "you're still 'the friend who's always busy'" }
+      ],
+      "parentsAsking": [
+        { "rival": "Parents don't even need to ask — he's already engaged", "you": "you get 'beta shaadi kab karoge' at every single family function" },
+        { "rival": "His mother has stopped asking — there's nothing left to ask", "you": "your mother has a shortlist ready and a countdown running" },
+        { "rival": "Relatives now ask about grandkids, not marriage", "you": "relatives still ask if you're 'seeing anyone', loudly, at weddings" },
+        { "rival": "His biodata retired successfully", "you": "your biodata is still 'a work in progress'" },
+        { "rival": "Even the neighborhood aunties have moved on to gossip about someone else", "you": "you're still the main character of every aunty conversation" }
+      ]
+    },
+    "beti": {
+      "single": [
+        { "rival": "Already married with a kid on the way", "you": "still 'not ready' according to your bio" },
+        { "rival": "Had an arranged marriage, a love marriage, and a big fat wedding — somehow, all at once", "you": "your dating app bio says 'ambivert who loves travel'" },
+        { "rival": "Husband supports her career, in-laws love her", "you": "your mother has already shortlisted 4 biodatas for you" },
+        { "rival": "Got married and moved into her own flat", "you": "you still share a room with your childhood posters" },
+        { "rival": "Honeymooned in Switzerland", "you": "your last trip was a solo Swiggy order at 2am" }
+      ],
+      "relationship": [
+        { "rival": "Engaged, wedding card already printed", "you": "still hasn't told your parents you're 'seeing someone'" },
+        { "rival": "Boyfriend turned fiancé turned husband, all in one year", "you": "still deciding on a 'DP-worthy' anniversary post" },
+        { "rival": "Meeting his parents was basically a formality — they already loved her", "you": "you're still working up the courage to add him on Instagram" },
+        { "rival": "Planning a destination wedding", "you": "still splitting the Zomato bill 'equally, obviously'" },
+        { "rival": "In-laws already call her 'beti'", "you": "your parents still call your partner 'that friend'" }
+      ],
+      "married": [
+        { "rival": "Married, and her husband already trusts her with the household budget", "you": "you still ask your mother 'where do socks go missing'" },
+        { "rival": "One year married, already planning kid number one", "you": "you're one year into 'let's see how things go'" },
+        { "rival": "In-laws visit every weekend, happily", "you": "your in-laws-to-be haven't even been mentioned yet" },
+        { "rival": "Anniversary trip to Bali, every year", "you": "your idea of an anniversary is remembering the date" },
+        { "rival": "Her husband's family calls her the 'perfect daughter-in-law'", "you": "you're still 'the friend who's always busy'" }
+      ],
+      "parentsAsking": [
+        { "rival": "Parents don't even need to ask — she's already engaged", "you": "you get 'beta shaadi kab karoge' at every single family function" },
+        { "rival": "Her mother has stopped asking — there's nothing left to ask", "you": "your mother has a shortlist ready and a countdown running" },
+        { "rival": "Relatives now ask about grandkids, not marriage", "you": "relatives still ask if you're 'seeing anyone', loudly, at weddings" },
+        { "rival": "Her biodata retired successfully", "you": "your biodata is still 'a work in progress'" },
+        { "rival": "Even the neighborhood aunties have moved on to gossip about someone else", "you": "you're still the main character of every aunty conversation" }
+      ]
+    }
+  },
+  "achievementReaction": [
+    "Meanwhile, {rival} did that in Class 6.",
+    "{rival} apparently does that on weekends. For fun.",
+    "Cute. {rival}'s version of that has an actual trophy.",
+    "{rival} achieved that, then forgot to mention it because there was bigger news.",
+    "That's nice — {rival}'s LinkedIn post about it got 10,000 likes.",
+    "{rival}'s achievement in this category cannot legally be printed on a report card.",
+    "Impressive. {rival} already has three of those.",
+    "{rival} did that, and got a certificate. Framed. In the hall."
+  ],
+  "closingRemarks": [
+    "{addr}, your mother says this with love. Mostly.",
+    "Don't worry, {addr} — {rival} also started somewhere. Probably not here though.",
+    "{addr}, remember: this report card isn't real. Your feelings about it are.",
+    "Sunte hain {addr} ki 'growing phase' abhi bhi chal rahi hai.",
+    "{addr}, no need to call your mother right now. Or do. She'd probably like that.",
+    "This has been a public service comparison. {addr}, you're doing fine, probably.",
+    "{addr}, {rival} didn't even ask to be compared to you. Just built different.",
+    "Final marks: incomplete. Try again next Diwali, {addr}.",
+    "{addr}, this card has been forwarded to your WhatsApp family group. Just kidding. Unless?",
+    "Remember {addr}: {rival} also gets compared to someone else's beta. It never ends."
+  ],
+  "wildcard": [
+    { "rival": "Basically perfect, as always", "you": "still figuring things out — no shame in that" },
+    { "rival": "Doing something impressive, probably", "you": "doing your best, {addr}" },
+    { "rival": "Ahead of you in literally every way", "you": "still in the race though" },
+    { "rival": "The gold standard, as usual", "you": "a work in progress" }
+  ]
+}

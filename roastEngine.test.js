@@ -1,0 +1,157 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { generateRoast } from './roastEngine.js';
+import roastBank from './roastBank.json' with { type: 'json' };
+
+const baseInput = {
+  gender: 'beta',
+  name: 'Rohan',
+  age: 28,
+  job: 'Data Analyst',
+  maritalStatus: 'single',
+  achievement: 'Learned guitar'
+};
+
+function rowByType(result, rowType) {
+  return result.rows.find((r) => r.row === rowType);
+}
+
+test('full valid input returns all four rows plus a closing remark', () => {
+  const result = generateRoast(baseInput);
+  assert.equal(result.rows.length, 4);
+  assert.ok(rowByType(result, 'career'));
+  assert.ok(rowByType(result, 'ageAchievement'));
+  assert.ok(rowByType(result, 'maritalStatus'));
+  assert.ok(rowByType(result, 'achievement'));
+  assert.equal(typeof result.closingRemark, 'string');
+  assert.ok(result.closingRemark.length > 0);
+});
+
+test('blank achievement omits the achievement row entirely', () => {
+  const result = generateRoast({ ...baseInput, achievement: '' });
+  assert.equal(result.rows.length, 3);
+  assert.equal(rowByType(result, 'achievement'), undefined);
+});
+
+test('whitespace-only achievement is treated as blank', () => {
+  const result = generateRoast({ ...baseInput, achievement: '   ' });
+  assert.equal(rowByType(result, 'achievement'), undefined);
+});
+
+for (const [age, bracket] of [[19, 'under25'], [24, 'under25'], [25, '25to32'], [32, '25to32'], [33, '33plus'], [50, '33plus']]) {
+  test(`age ${age} selects the ${bracket} bracket for beta`, () => {
+    const result = generateRoast({ ...baseInput, gender: 'beta', age });
+    const row = rowByType(result, 'ageAchievement');
+    const pool = roastBank.ageAchievement.beta[bracket];
+    const matches = pool.some(
+      (line) =>
+        row.rival === line.rival.replace('{age}', String(age)) &&
+        row.you === line.you.replace('{age}', String(age))
+    );
+    assert.ok(matches, `expected a line from bracket ${bracket}`);
+  });
+}
+
+for (const [age, bracket] of [[19, 'under25'], [25, '25to32'], [33, '33plus']]) {
+  test(`age ${age} selects the ${bracket} bracket for beti`, () => {
+    const result = generateRoast({ ...baseInput, gender: 'beti', age });
+    const row = rowByType(result, 'ageAchievement');
+    const pool = roastBank.ageAchievement.beti[bracket];
+    const matches = pool.some(
+      (line) =>
+        row.rival === line.rival.replace('{age}', String(age)) &&
+        row.you === line.you.replace('{age}', String(age))
+    );
+    assert.ok(matches, `expected a line from bracket ${bracket}`);
+  });
+}
+
+for (const gender of ['beta', 'beti']) {
+  for (const status of ['single', 'relationship', 'married', 'parentsAsking']) {
+    test(`marital status '${status}' selects from the matching bucket for ${gender}`, () => {
+      const result = generateRoast({ ...baseInput, gender, maritalStatus: status });
+      const row = rowByType(result, 'maritalStatus');
+      const pool = roastBank.maritalStatus[gender][status];
+      const matches = pool.some((line) => row.rival === line.rival && row.you === line.you);
+      assert.ok(matches, `expected a line from the '${status}' bucket`);
+    });
+  }
+}
+
+test('unrecognized gender falls back to beta rather than throwing', () => {
+  const result = generateRoast({ ...baseInput, gender: 'unknown' });
+  assert.equal(result.rivalLabel, 'Sharma Ji Ka Beta');
+});
+
+test('gender=beta produces the Beta rival label', () => {
+  const result = generateRoast({ ...baseInput, gender: 'beta' });
+  assert.equal(result.rivalLabel, 'Sharma Ji Ka Beta');
+});
+
+test('gender=beti produces the Beti rival label', () => {
+  const result = generateRoast({ ...baseInput, gender: 'beti' });
+  assert.equal(result.rivalLabel, 'Sharma Ji Ki Beti');
+});
+
+test('name is interpolated into the closing remark when given', () => {
+  const result = generateRoast({ ...baseInput, name: 'Priya' });
+  assert.ok(result.closingRemark.includes('Priya'));
+  assert.ok(!result.closingRemark.includes('{addr}'));
+});
+
+test('blank name falls back to "Beta" for gender=beta', () => {
+  const result = generateRoast({ ...baseInput, gender: 'beta', name: '' });
+  assert.ok(result.closingRemark.includes('Beta'));
+});
+
+test('blank name falls back to "Beti" for gender=beti', () => {
+  const result = generateRoast({ ...baseInput, gender: 'beti', name: '' });
+  assert.ok(result.closingRemark.includes('Beti'));
+});
+
+test('job text is interpolated verbatim into the career row', () => {
+  const result = generateRoast({ ...baseInput, job: 'Underwater Basket Weaver' });
+  const row = rowByType(result, 'career');
+  assert.ok(row.you.includes('Underwater Basket Weaver'));
+});
+
+test('achievement row echoes the literal achievement text with no leftover tokens', () => {
+  const result = generateRoast({ ...baseInput, achievement: 'Ran a 5k' });
+  const row = rowByType(result, 'achievement');
+  assert.equal(row.you, 'Ran a 5k');
+  assert.ok(!row.rival.includes('{rival}'));
+  assert.ok(row.rival.length > 0);
+});
+
+test('an unrecognized marital status falls back to the wildcard bank', () => {
+  const result = generateRoast({ ...baseInput, maritalStatus: 'not_a_real_status' });
+  const row = rowByType(result, 'maritalStatus');
+  const matches = roastBank.wildcard.some(
+    (line) => row.rival === line.rival && row.you === line.you.replace('{addr}', 'Rohan')
+  );
+  assert.ok(matches, 'expected a line from the wildcard bank');
+});
+
+test('every roast-bank bucket has at least 4 variants to avoid obvious repetition', () => {
+  for (const gender of ['beta', 'beti']) {
+    assert.ok(roastBank.career[gender].length >= 4, `career/${gender}`);
+    for (const bracket of ['under25', '25to32', '33plus']) {
+      assert.ok(roastBank.ageAchievement[gender][bracket].length >= 4, `ageAchievement/${gender}/${bracket}`);
+    }
+    for (const status of ['single', 'relationship', 'married', 'parentsAsking']) {
+      assert.ok(roastBank.maritalStatus[gender][status].length >= 4, `maritalStatus/${gender}/${status}`);
+    }
+  }
+  assert.ok(roastBank.closingRemarks.length >= 8);
+  assert.ok(roastBank.wildcard.length >= 3);
+});
+
+test('repeated calls stay within the valid pool (randomness sanity check)', () => {
+  const seen = new Set();
+  for (let i = 0; i < 30; i += 1) {
+    const result = generateRoast(baseInput);
+    const row = rowByType(result, 'career');
+    seen.add(row.rival);
+  }
+  assert.ok(seen.size > 1, 'expected more than one distinct career line across 30 calls');
+});

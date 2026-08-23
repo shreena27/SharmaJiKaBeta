@@ -1,0 +1,10 @@
+{
+  "name": "sharma-ji-ka-beta",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sharma Ji Ka Beta / Ki Beti Roast Generator",
+  "scripts": {
+    "test": "node --test"
+  }
+}
