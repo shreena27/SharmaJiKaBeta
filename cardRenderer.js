@@ -130,6 +130,7 @@ function spawnConfetti(container, card, reducedMotion) {
   for (let i = 0; i < count; i += 1) {
     const particle = document.createElement('div');
     particle.className = 'confetti-particle';
+    particle.setAttribute('aria-hidden', 'true');
     particle.style.left = `${originX}px`;
     particle.style.top = `${originY}px`;
     particle.style.background = CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)];
@@ -192,7 +193,12 @@ export function renderCard(container, result, onRegenerate) {
   // idempotent since either the real event or the fallback timer (never
   // both meaningfully) can call it.
   let settled = false;
-  function settle() {
+  // Guards against a bubbled `animationend` from a descendant (the stamp's
+  // own glow-pulse animation, added in this plan, bubbles up through
+  // `card`). Only the card's own animation -- or the no-argument fallback
+  // timer call, where there's no event to check -- should settle the card.
+  function settle(event) {
+    if (event && event.target !== card) return;
     if (settled) return;
     settled = true;
     card.classList.remove('reveal');
