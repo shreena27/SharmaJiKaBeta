@@ -1,7 +1,7 @@
 # Sharma Ji Ka Beta / Ki Beti — Roast Generator — Design
 
 Date: 2026-08-23
-Status: Approved (pre-grill)
+Status: Approved (post-grill)
 
 ## Overview
 
@@ -76,16 +76,25 @@ Six fields, single screen (not a multi-step wizard — see rationale below):
 
 - **Gender** (Beta / Beti) — segmented toggle, shown *first*. A single tap,
   zero typing, so the very first interaction has no friction at all.
-- **Name** — short text field, used to personalize lines ("Beta, tumne...").
+- **Name** — short text field, optional, capped at 20 characters. Used to
+  personalize lines ("Beta, tumne..."); if left blank, lines fall back to
+  plain "Beta"/"Beti" as the form of address — which is authentic to how
+  the phrase is actually used, not just a technical fallback.
 - **Age** — a slider or stepper, not open number entry.
-- **Field / job** — short text field.
-- **Marital status** — segmented control with a small fixed set of options
-  (e.g. Single / Married / "Parents are already asking"), not open text.
+- **Field / job** — short text field, free text (see "Roast Content / Bank"
+  — Career jokes interpolate this text directly rather than requiring a
+  fixed category picker).
+- **Marital status** — segmented control, four fixed options: Single / In a
+  relationship / Married / "Parents are already asking."
 - **Your one achievement** — the only genuinely open-ended field. Ghost-text
   examples rotate in the placeholder ("Got promoted? Finally called your mom
   back?") so it doesn't read as an intimidating blank page. This field is
-  optional; if left blank, that report-card row is dropped entirely rather
-  than joked about being empty (see "Compassionate copy rule" below).
+  optional and capped at 60 characters (protects the card layout); if left
+  blank, that report-card row is dropped entirely rather than joked about
+  being empty (see "Compassionate copy rule" below). No content/profanity
+  filter — this isn't a public multi-tenant wall, each person only ever
+  sees and shares their own card, so the blast radius of "typed something
+  rude" is the same as typing it into any text field on their own device.
 
 Rationale for single-screen over a wizard: six short fields is small enough
 that a full stepped wizard (with per-step progress bar) would be
@@ -101,13 +110,30 @@ Stated Achievement (this row always echoes the user's own typed text back,
 paired with a sarcastic reaction line from a small generic bank, since the
 achievement text itself is free-form).
 
-- Each of the first three rows needs ~8-12 line variants per gender
-  (Beta/Beti) to avoid feeling repetitive on repeat use — roughly 60-90
-  total lines to write.
+- **Career** — generic interpolation, not a job-category bank. Lines are
+  job-agnostic templates that slot the user's literal `{job}` text in
+  (e.g. "You are still '{job}' — sunte hain promotion wahan bhi hota hai,
+  beta."). This keeps the job field free text and keeps authoring scope
+  flat regardless of what people type, at the cost of being less
+  hyper-specific than a per-profession bank would be. ~8-12 line variants
+  per gender.
+- **Age Achievement** — the only row with brackets in addition to gender:
+  Under 25 / 25-32 / 33+. ~8-12 line variants per gender per bracket.
+- **Marital Status** — filtered by gender and the four fixed options.
+  ~8-12 line variants per gender.
+- Combined, the three bracketed/gendered rows land at roughly 60-90 total
+  lines to write, as originally budgeted.
 - One "parent's closing remark" bank (~10 lines) for the bottom of the card.
 - A small wildcard/fallback bank covers any filter combination that
   otherwise comes up empty (safety net, should not normally trigger given
-  the fixed small bracket set).
+  the fixed, small bracket set).
+
+**Voice: Hinglish.** All roast-bank copy is written in a deliberate
+Hindi-English mix (transliterated, not Devanagari script) — "beta,"
+"sunte hain," "shaadi kab karoge," "sarkari," etc. woven directly into
+otherwise-English sentences. This isn't incidental flavor; it's a
+required stylistic property of every line in the bank, matching how the
+joke is actually told in real life.
 
 **Compassionate copy rule:** roast lines only ever joke about what the user
 actually typed. They never invent a dig about a field left blank (most
@@ -127,9 +153,13 @@ IMPROVEMENT"). ADHD-pass additions:
 - "Download" and "Roast me again" (regenerate) sit directly under the card,
   equally prominent, no scrolling back to the form required. Regenerating
   keeps the same input and just re-rolls `generateRoast`.
-- The live usage counter ("You're roast #4,213") is shown at the reveal
-  moment, not footer-buried — it doubles as a small social-proof/dopamine
-  hit that was already part of the design anyway.
+- The live usage counter is shown at the reveal moment, not footer-buried
+  — it doubles as a small social-proof/dopamine hit that was already part
+  of the design anyway. Labeled honestly as a generation count, not a
+  people count — e.g. "4,213 roasts generated so far," not "4,213 people
+  roasted." With no accounts/cookies/local storage, "Roast me again"
+  re-rolls increment the same counter, so it measures generations, not
+  unique visitors; the copy should never imply otherwise.
 
 ## Usage Counter
 
