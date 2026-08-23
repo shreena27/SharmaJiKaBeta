@@ -119,10 +119,22 @@ achievementInput.addEventListener('input', updateAchievementCount);
 updateAchievementCount();
 
 // Achievement field: rotating ghost-text example prompts while empty and
-// not focused (so it doesn't change under the user's cursor mid-thought).
+// not focused (so it doesn't change under the user's cursor mid-thought),
+// and only while the field is actually visible on screen -- rotating it
+// while the visitor is still filling out earlier fields further up the
+// form would just be a distracting background flicker in peripheral view.
 let exampleIndex = 0;
+let achievementInViewport = false;
+new IntersectionObserver((entries) => {
+  achievementInViewport = entries[0].isIntersecting;
+}).observe(achievementInput);
+
 setInterval(() => {
-  if (achievementInput.value.length > 0 || document.activeElement === achievementInput) {
+  if (
+    !achievementInViewport ||
+    achievementInput.value.length > 0 ||
+    document.activeElement === achievementInput
+  ) {
     return;
   }
   exampleIndex = (exampleIndex + 1) % ACHIEVEMENT_EXAMPLES.length;
