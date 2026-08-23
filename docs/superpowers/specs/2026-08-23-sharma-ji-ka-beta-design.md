@@ -56,7 +56,7 @@ serverless function for the usage counter.
 
 1. User fills the form (see "Input / Form Design" below) → submits.
 2. `app.js` validates required fields, builds an `Input` object.
-3. A short (~300ms) manufactured "Consulting Sharma ji…" beat plays before
+3. A short (~550ms) manufactured "Consulting Sharma ji…" beat plays before
    the reveal (see ADHD notes below) — not a real loading state, since
    `generateRoast` is synchronous and near-instant.
 4. `generateRoast(input)` picks one line per report-card row (Career, Age
@@ -184,7 +184,7 @@ seam. A later version can replace the local-bank implementation with a
 Claude API call (e.g. via a new `api/roast.js` serverless function so the
 API key never reaches the client) without touching `app.js` or
 `cardRenderer.js`. When this swap happens, a real progress indicator
-becomes necessary (actual network latency, not the fake ~300ms beat used
+becomes necessary (actual network latency, not the fake ~550ms beat used
 today) — noted here so it isn't forgotten.
 
 ## Error Handling

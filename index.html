@@ -3,49 +3,82 @@
 <head>
   <meta charset="utf-8" />
   <title>Sharma Ji Ka Beta / Ki Beti Roast Generator</title>
+  <meta name="description" content="Every Indian parent's favorite comparison, now automated. Get roasted against the mythical, always-successful Sharma Ji Ka Beta / Ki Beti." />
+  <meta property="og:title" content="Sharma Ji Ka Beta / Ki Beti Roast Generator" />
+  <meta property="og:description" content="Every Indian parent's favorite comparison, now automated." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <h1>Sharma Ji Ka Beta / Ki Beti Roast Generator</h1>
+  <p class="tagline">Every Indian parent's favorite comparison, now automated.</p>
 
   <form id="roast-form">
-    <fieldset>
-      <legend>Gender</legend>
-      <label><input type="radio" name="gender" value="beta" checked /> Beta (son)</label>
-      <label><input type="radio" name="gender" value="beti" /> Beti (daughter)</label>
-    </fieldset>
+    <div class="field">
+      <span class="field-label">Gender</span>
+      <div class="gender-toggle">
+        <label>
+          <input type="radio" name="gender" value="beta" checked />
+          <span class="toggle-btn">Beta (son)</span>
+        </label>
+        <label>
+          <input type="radio" name="gender" value="beti" />
+          <span class="toggle-btn">Beti (daughter)</span>
+        </label>
+      </div>
+    </div>
 
-    <p>
-      <label for="name">Name (optional)</label><br />
+    <div class="field">
+      <label class="field-label" for="name">Name (optional)</label>
       <input type="text" id="name" name="name" maxlength="20" />
-    </p>
+    </div>
 
-    <p>
-      <label for="age">Age</label><br />
-      <input type="number" id="age" name="age" min="0" max="120" required />
-    </p>
+    <div class="field">
+      <label class="field-label" for="age">Age</label>
+      <div class="age-row">
+        <input type="range" id="age" name="age" min="15" max="75" value="25" />
+        <output class="age-value" id="age-value" for="age">25</output>
+      </div>
+    </div>
 
-    <p>
-      <label for="job">Your field / job</label><br />
-      <input type="text" id="job" name="job" required />
-    </p>
+    <div class="field">
+      <label class="field-label" for="job">Your field / job</label>
+      <input type="text" id="job" name="job" />
+    </div>
 
-    <fieldset>
-      <legend>Marital status</legend>
-      <label><input type="radio" name="maritalStatus" value="single" checked /> Single</label>
-      <label><input type="radio" name="maritalStatus" value="relationship" /> In a relationship</label>
-      <label><input type="radio" name="maritalStatus" value="married" /> Married</label>
-      <label><input type="radio" name="maritalStatus" value="parentsAsking" /> Parents are already asking</label>
-    </fieldset>
+    <div class="field">
+      <span class="field-label">Marital status</span>
+      <div class="marital-grid">
+        <label>
+          <input type="radio" name="maritalStatus" value="single" checked />
+          <span class="tile">Single</span>
+        </label>
+        <label>
+          <input type="radio" name="maritalStatus" value="relationship" />
+          <span class="tile">In a relationship</span>
+        </label>
+        <label>
+          <input type="radio" name="maritalStatus" value="married" />
+          <span class="tile">Married</span>
+        </label>
+        <label>
+          <input type="radio" name="maritalStatus" value="parentsAsking" />
+          <span class="tile">Parents are already asking</span>
+        </label>
+      </div>
+    </div>
 
-    <p>
-      <label for="achievement">Your one achievement (optional)</label><br />
+    <div class="field">
+      <label class="field-label" for="achievement">Your one achievement (optional)</label>
       <input type="text" id="achievement" name="achievement" maxlength="60" />
-    </p>
+      <div class="char-count" id="achievement-count">60 characters left</div>
+    </div>
 
-    <button type="submit">Roast me</button>
+    <button type="submit">Roast me 🔥</button>
   </form>
 
-  <div id="result" aria-live="polite"></div>
+  <p class="consulting hidden" id="consulting">Consulting Sharma ji&hellip;</p>
+  <div id="result"></div>
 
   <script type="module" src="app.js"></script>
 </body>

@@ -1,0 +1,355 @@
+@import url('https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+  --paper: #faf6ec;
+  --paper-line: #e3d9bf;
+  --ink: #2c2620;
+  --ink-soft: #5c5346;
+  --red: #b0342d;
+  --red-dim: #d98a86;
+  --gold: #d19a2b;
+  --gold-dim: #f1ddac;
+  --green: #3f6b4a;
+  --font-display: 'Kalam', cursive;
+  --font-body: 'Poppins', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px 16px 64px;
+  background: repeating-linear-gradient(#f3ecd8, #f3ecd8 27px, var(--paper-line) 28px);
+  color: var(--ink);
+  font-family: var(--font-body);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  color: var(--red);
+  text-align: center;
+  margin: 8px 0 4px;
+  transform: rotate(-1deg);
+}
+
+.tagline {
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  margin: 0 0 24px;
+}
+
+/* ---------- form ---------- */
+
+form {
+  width: 100%;
+  max-width: 480px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.field {
+  margin-bottom: 20px;
+}
+
+.field label.field-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.field input[type='text'] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid var(--ink-soft);
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  background: #fff;
+}
+
+.field input[type='text']:focus {
+  outline: 3px solid var(--gold);
+  outline-offset: 1px;
+}
+
+.hint {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  margin-top: 4px;
+}
+
+/* Gender toggle: two big tap targets, no typing required, shown first. */
+.gender-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.gender-toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.gender-toggle .toggle-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 8px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  background: #fff;
+  text-align: center;
+}
+
+.gender-toggle input:checked + .toggle-btn {
+  background: var(--gold);
+  border-color: var(--red);
+}
+
+.gender-toggle input:focus-visible + .toggle-btn {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Age slider with a concrete live value bubble. */
+.age-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.age-row input[type='range'] {
+  flex: 1;
+}
+
+.age-value {
+  min-width: 3ch;
+  text-align: center;
+  font-weight: 700;
+  background: var(--gold-dim);
+  border: 2px solid var(--gold);
+  border-radius: 8px;
+  padding: 4px 8px;
+}
+
+/* Marital status: 2x2 grid of tap targets, never a single cramped row. */
+.marital-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.marital-grid input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.marital-grid .tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px 8px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: #fff;
+  min-height: 56px;
+}
+
+.marital-grid input:checked + .tile {
+  background: var(--gold);
+  border-color: var(--red);
+}
+
+.marital-grid input:focus-visible + .tile {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.char-count {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  text-align: right;
+  margin-top: 4px;
+}
+
+.char-count.warn {
+  color: var(--red);
+  font-weight: 600;
+}
+
+button[type='submit'] {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  background: var(--red);
+  color: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+button[type='submit']:hover {
+  background: #942a24;
+}
+
+/* ---------- reveal beat ---------- */
+
+.consulting {
+  max-width: 480px;
+  width: 100%;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--ink-soft);
+  margin-top: 24px;
+}
+
+/* ---------- report card ---------- */
+
+.report-card {
+  width: 100%;
+  max-width: 480px;
+  margin-top: 24px;
+  background: #fffdf6;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: scale(0.85) rotate(-2deg);
+}
+
+.report-card.reveal {
+  animation: card-thud 420ms cubic-bezier(0.2, 1.4, 0.4, 1) forwards;
+}
+
+@keyframes card-thud {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) rotate(-3deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.04) rotate(1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.report-card h2 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  margin: 0 0 4px;
+  color: var(--ink);
+}
+
+.report-card .subtitle {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  margin-bottom: 16px;
+}
+
+.card-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.card-table th {
+  text-align: left;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink-soft);
+  border-bottom: 2px solid var(--ink);
+  padding: 6px 6px 8px;
+}
+
+.card-table td {
+  vertical-align: top;
+  padding: 10px 6px;
+  border-bottom: 1px dashed var(--paper-line);
+  font-size: 0.92rem;
+}
+
+.card-table td.subject {
+  font-weight: 700;
+  width: 26%;
+}
+
+.card-table td.rival-cell {
+  color: var(--green);
+  width: 37%;
+}
+
+.card-table td.you-cell {
+  color: var(--red);
+  font-family: var(--font-display);
+  width: 37%;
+}
+
+.closing-remark {
+  margin-top: 16px;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--red);
+  border-top: 2px dashed var(--paper-line);
+  padding-top: 12px;
+}
+
+.stamp {
+  position: absolute;
+  top: 14px;
+  right: 6px;
+  transform: rotate(14deg);
+  border: 3px solid var(--red);
+  color: var(--red);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 6px 10px;
+  border-radius: 6px;
+  opacity: 0.85;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.error-message {
+  max-width: 480px;
+  width: 100%;
+  margin-top: 16px;
+  padding: 12px 16px;
+  border: 2px solid var(--red);
+  border-radius: 8px;
+  background: #fdeceb;
+  color: var(--red);
+}
+
+.hidden {
+  display: none;
+}
