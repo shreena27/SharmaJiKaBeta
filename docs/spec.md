@@ -2,9 +2,9 @@
 
 > Synthesized from the design doc at
 > `docs/superpowers/specs/2026-08-23-sharma-ji-ka-beta-design.md` and the
-> glossary at `CONTEXT.md`. Not published to an issue tracker — none is
-> configured for this repo. Run `/setup-matt-pocock-skills` first if you
-> want this filed as a ticket with a `ready-for-agent` label.
+> glossary at `CONTEXT.md`. Published as
+> [GitHub issue #1](https://github.com/shreena27/SharmaJiKaBeta/issues/1)
+> with the `ready-for-agent` label — this file is the local mirror.
 
 ## Problem Statement
 
