@@ -434,3 +434,30 @@ button[type='submit']:hover,
 .hidden {
   display: none;
 }
+
+/* #result is the confetti particles' positioning root -- they're appended
+   here as siblings of .report-card, never inside it (see spawnConfetti()
+   in cardRenderer.js for why that matters). */
+#result {
+  position: relative;
+}
+
+.confetti-particle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  pointer-events: none;
+  animation: confetti-fall 900ms ease-out forwards;
+}
+
+@keyframes confetti-fall {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--spin));
+  }
+}

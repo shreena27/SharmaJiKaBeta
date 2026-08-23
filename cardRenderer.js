@@ -106,6 +106,52 @@ function buildActions(card, onRegenerate) {
   return { actions, downloadBtn };
 }
 
+const CONFETTI_COLORS = ['var(--gold)', 'var(--red)', 'var(--green)', 'var(--paper-line)'];
+// Longer than the 900ms CSS animation so animationend fires first in the
+// normal case -- this is only a backstop for when it doesn't (see the
+// identical rationale on SETTLE_FALLBACK_MS above).
+const CONFETTI_CLEANUP_FALLBACK_MS = 1100;
+
+// Spawns a randomized confetti burst anchored at the top-center of `card`,
+// appended to `container` as siblings of `card` -- never inside `card`
+// itself, since downloadCard() captures only `card` via html2canvas and
+// must never risk including stray particles or mid-burst artifacts.
+// Skipped entirely under reduced motion. Each call randomizes particle
+// count and spread so repeated reveals (e.g. "Roast me again") don't feel
+// like an identical copy-paste of the last burst.
+function spawnConfetti(container, card, reducedMotion) {
+  if (reducedMotion) return;
+
+  const count = 20 + Math.floor(Math.random() * 11); // 20-30
+  const originX = card.offsetLeft + card.offsetWidth / 2;
+  const originY = card.offsetTop;
+  const particles = [];
+
+  for (let i = 0; i < count; i += 1) {
+    const particle = document.createElement('div');
+    particle.className = 'confetti-particle';
+    particle.style.left = `${originX}px`;
+    particle.style.top = `${originY}px`;
+    particle.style.background = CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)];
+    particle.style.setProperty('--dx', `${Math.round((Math.random() - 0.5) * 240)}px`);
+    particle.style.setProperty('--dy', `${Math.round(80 + Math.random() * 160)}px`);
+    particle.style.setProperty('--spin', `${Math.round((Math.random() - 0.5) * 720)}deg`);
+    container.appendChild(particle);
+    particles.push(particle);
+  }
+
+  let cleaned = false;
+  function cleanup() {
+    if (cleaned) return;
+    cleaned = true;
+    for (const particle of particles) {
+      particle.remove();
+    }
+  }
+  particles[particles.length - 1].addEventListener('animationend', cleanup, { once: true });
+  setTimeout(cleanup, CONFETTI_CLEANUP_FALLBACK_MS);
+}
+
 // Renders `result` into `container` as the report-card markup, plays the
 // reveal animation, and adds a Download + Roast-me-again action row right
 // under the card. `container` is cleared and fully replaced each call, so
@@ -138,6 +184,7 @@ export function renderCard(container, result, onRegenerate) {
   } else {
     stamp.classList.add('glow-pulse');
   }
+  spawnConfetti(container, card, reducedMotion);
 
   // Once the animation finishes, swap to a plain settled state (see the
   // .revealed rule in style.css for why) so Download always captures
