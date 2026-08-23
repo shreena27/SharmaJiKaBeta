@@ -6,6 +6,12 @@ const ROW_LABELS = {
 };
 
 const STAMP_TEXT = 'NEEDS\nIMPROVEMENT';
+const DOWNLOAD_LABEL = 'Download';
+// The reveal animation is 420ms; if `animationend` hasn't fired by this
+// point (backgrounded tab, a browser/extension quirk that neutralizes the
+// animation, etc.) settle the card anyway so Download never stays
+// permanently disabled.
+const SETTLE_FALLBACK_MS = 700;
 
 function buildTable(result) {
   const table = document.createElement('table');
@@ -47,29 +53,36 @@ function buildTable(result) {
   return table;
 }
 
-async function downloadCard(cardEl, downloadBtn) {
-  const originalLabel = downloadBtn.textContent;
+async function downloadCard(cardEl, downloadBtn, regenerateBtn) {
+  // A fresh attempt always wins: cancel any pending "revert to Download"
+  // timer from a previous failed attempt so it can't stomp this attempt's
+  // text later, whether this one fails too or succeeds quickly.
+  clearTimeout(downloadBtn._revertTimeoutId);
+
   downloadBtn.disabled = true;
+  regenerateBtn.disabled = true; // regenerating mid-capture would detach cardEl
   downloadBtn.textContent = 'Saving…';
   try {
     const canvas = await window.html2canvas(cardEl, {
-      backgroundColor: '#fffdf6',
+      // Read the card's own live background instead of hardcoding a
+      // second copy of the CSS value, so the two can't drift apart.
+      backgroundColor: getComputedStyle(cardEl).backgroundColor,
       scale: 2
     });
     const link = document.createElement('a');
     link.download = 'sharma-ji-ka-beta-roast.png';
     link.href = canvas.toDataURL('image/png');
     link.click();
+    downloadBtn.textContent = DOWNLOAD_LABEL;
   } catch {
     downloadBtn.textContent = "Couldn't save — try again";
-    setTimeout(() => {
-      downloadBtn.textContent = originalLabel;
+    downloadBtn._revertTimeoutId = setTimeout(() => {
+      downloadBtn.textContent = DOWNLOAD_LABEL;
     }, 2000);
-    return;
   } finally {
     downloadBtn.disabled = false;
+    regenerateBtn.disabled = false;
   }
-  downloadBtn.textContent = originalLabel;
 }
 
 function buildActions(card, onRegenerate) {
@@ -86,12 +99,12 @@ function buildActions(card, onRegenerate) {
   const downloadBtn = document.createElement('button');
   downloadBtn.type = 'button';
   downloadBtn.className = 'download-btn';
-  downloadBtn.textContent = 'Download';
+  downloadBtn.textContent = DOWNLOAD_LABEL;
   // Disabled until the reveal animation settles: html2canvas renders a
   // blank image if the captured element still has a live CSS `animation`
   // property, even one that's visually finished but not yet cleared.
   downloadBtn.disabled = true;
-  downloadBtn.addEventListener('click', () => downloadCard(card, downloadBtn));
+  downloadBtn.addEventListener('click', () => downloadCard(card, downloadBtn, regenerateBtn));
   actions.appendChild(downloadBtn);
 
   return { actions, downloadBtn };
@@ -144,14 +157,17 @@ export function renderCard(container, result, onRegenerate) {
 
   // Once the animation finishes, swap to a plain settled state (see the
   // .revealed rule in style.css for why) so Download always captures
-  // correctly, and only enable Download once that's true.
-  card.addEventListener(
-    'animationend',
-    () => {
-      card.classList.remove('reveal');
-      card.classList.add('revealed');
-      downloadBtn.disabled = false;
-    },
-    { once: true }
-  );
+  // correctly, and only enable Download once that's true. settle() is
+  // idempotent since either the real event or the fallback timer (never
+  // both meaningfully) can call it.
+  let settled = false;
+  function settle() {
+    if (settled) return;
+    settled = true;
+    card.classList.remove('reveal');
+    card.classList.add('revealed');
+    downloadBtn.disabled = false;
+  }
+  card.addEventListener('animationend', settle, { once: true });
+  setTimeout(settle, SETTLE_FALLBACK_MS);
 }

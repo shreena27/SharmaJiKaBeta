@@ -198,14 +198,21 @@ button[type='submit'] {
   margin-top: 8px;
   font-family: var(--font-display);
   font-size: 1.2rem;
-  background: var(--red);
-  color: #fff;
   border: 2px solid var(--ink);
   border-radius: 10px;
   cursor: pointer;
 }
 
-button[type='submit']:hover {
+/* Shared with .regenerate-btn so the two visually-identical red buttons
+   can't drift out of sync -- one declaration, not two copies. */
+button[type='submit'],
+.regenerate-btn {
+  background: var(--red);
+  color: #fff;
+}
+
+button[type='submit']:hover,
+.regenerate-btn:hover {
   background: #942a24;
 }
 
@@ -369,15 +376,6 @@ button[type='submit']:hover {
 .card-actions button:disabled {
   opacity: 0.6;
   cursor: default;
-}
-
-.regenerate-btn {
-  background: var(--red);
-  color: #fff;
-}
-
-.regenerate-btn:hover {
-  background: #942a24;
 }
 
 .download-btn {
