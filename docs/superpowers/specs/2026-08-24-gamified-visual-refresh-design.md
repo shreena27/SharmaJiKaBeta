@@ -52,7 +52,12 @@ targets — see Decisions below for what was actually adopted vs. adapted.
    "this palette, turned up" rather than a foreign accent color.
 5. **Confetti burst on every reveal**, including "Roast me again" re-rolls.
    No frequency throttling or first-time-only logic — simplest to build and
-   reason about; easy to dial back later if it gets old.
+   reason about; easy to dial back later if it gets old. Per an ADHD-design
+   pass on this spec (see Confetti burst below), each burst is randomized in
+   count/spread so repeated reveals don't feel like an identical copy-paste
+   of the last one — constant identical reward habituates faster than
+   varied reward, so the variation exists to keep the *same* every-reveal
+   frequency from going stale, not to change the frequency itself.
 6. **Sticker-shadow treatment applies app-wide**, not just to the report
    card: the gender toggle, marital-status tiles, and all buttons get the
    same hard-offset-shadow + press-down tactile treatment as the report card
@@ -99,6 +104,15 @@ existing one).
 - ~20-30 small colored `div` particles (colors drawn from the existing
   palette: gold, red, green, plus one or two neutral paper-line tones — no
   new confetti-specific palette).
+- **Per-burst variation:** particle count and spread are randomized within a
+  band each time (e.g. count randomized within the ~20-30 range, spread
+  angle/distance jittered per particle) rather than a fixed, identical
+  burst every time. Rationale (from an ADHD-design pass on this spec):
+  identical reward on every single tap is exactly the pattern that trains a
+  brain to stop registering it as a reward — variable reinforcement holds
+  attention better than constant reinforcement. This does not change
+  Decision #5 (still fires on every reveal, no throttling) — only the
+  burst's shape varies, not its frequency.
 - Spawn point: center-top of the card, at the moment `card.classList.add
   ('reveal')` runs (same trigger as the thud animation, so they land
   together).
