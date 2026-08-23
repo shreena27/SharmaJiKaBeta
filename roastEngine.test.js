@@ -52,7 +52,7 @@ for (const [age, bracket] of [[19, 'under25'], [24, 'under25'], [25, '25to32'], 
   });
 }
 
-for (const [age, bracket] of [[19, 'under25'], [25, '25to32'], [33, '33plus']]) {
+for (const [age, bracket] of [[19, 'under25'], [24, 'under25'], [25, '25to32'], [32, '25to32'], [33, '33plus'], [50, '33plus']]) {
   test(`age ${age} selects the ${bracket} bracket for beti`, () => {
     const result = generateRoast({ ...baseInput, gender: 'beti', age });
     const row = rowByType(result, 'ageAchievement');
@@ -121,6 +121,17 @@ test('achievement row echoes the literal achievement text with no leftover token
   assert.equal(row.you, 'Ran a 5k');
   assert.ok(!row.rival.includes('{rival}'));
   assert.ok(row.rival.length > 0);
+});
+
+test('a job value containing a token-shaped literal is not corrupted by later substitutions', () => {
+  const result = generateRoast({ ...baseInput, job: 'Person turning {age} soon' });
+  const row = rowByType(result, 'career');
+  assert.ok(row.you.includes('Person turning {age} soon'));
+});
+
+test('a name value containing a token-shaped literal is not corrupted by later substitutions', () => {
+  const result = generateRoast({ ...baseInput, name: '{rival} is cool' });
+  assert.ok(result.closingRemark.includes('{rival} is cool'));
 });
 
 test('an unrecognized marital status falls back to the wildcard bank', () => {

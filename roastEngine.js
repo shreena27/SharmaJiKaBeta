@@ -29,12 +29,27 @@ function pickRandom(pool) {
   return pool[Math.floor(Math.random() * pool.length)];
 }
 
+const TOKEN_PATTERN = /\{job\}|\{age\}|\{addr\}|\{rival\}/g;
+
 function interpolate(text, ctx) {
-  return text
-    .replaceAll('{job}', ctx.job)
-    .replaceAll('{age}', String(ctx.age))
-    .replaceAll('{addr}', ctx.addr)
-    .replaceAll('{rival}', ctx.rivalInline);
+  // Single-pass substitution: replace() with a global regex never re-scans
+  // text it just inserted, so a token-shaped literal in user input (e.g. a
+  // job or name containing "{age}") can't get wrongly re-substituted the
+  // way a chain of sequential .replaceAll() calls would.
+  return text.replace(TOKEN_PATTERN, (token) => {
+    switch (token) {
+      case '{job}':
+        return ctx.job;
+      case '{age}':
+        return String(ctx.age);
+      case '{addr}':
+        return ctx.addr;
+      case '{rival}':
+        return ctx.rivalInline;
+      default:
+        return token;
+    }
+  });
 }
 
 function buildRow(rowName, line, ctx) {
@@ -60,9 +75,11 @@ export function generateRoast(input) {
   const careerLine = pickRandom(careerPool);
 
   const bracket = ageBracket(input.age);
-  const agePool = roastBank.ageAchievement[gender][bracket] ?? roastBank.wildcard;
-  const ageLine = pickRandom(agePool);
+  const ageLine = pickRandom(roastBank.ageAchievement[gender][bracket]);
 
+  // Unlike ageBracket() (always returns one of 3 known keys), maritalStatus
+  // comes straight from the caller with no normalizing function, so an
+  // unrecognized value is a real, reachable case — hence the fallback here.
   const maritalPool = roastBank.maritalStatus[gender][input.maritalStatus] ?? roastBank.wildcard;
   const maritalLine = pickRandom(maritalPool);
 
