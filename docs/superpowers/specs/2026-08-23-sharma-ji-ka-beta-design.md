@@ -76,7 +76,8 @@ Six fields, single screen (not a multi-step wizard — see rationale below):
 
 - **Gender** (Beta / Beti) — segmented toggle, shown *first*. A single tap,
   zero typing, so the very first interaction has no friction at all.
-- **Name** — short text field, optional, capped at 20 characters. Used to
+- **Name** — short text field, labeled "Name (optional)" so there's no
+  ambiguity about whether it's required, capped at 20 characters. Used to
   personalize lines ("Beta, tumne..."); if left blank, lines fall back to
   plain "Beta"/"Beti" as the form of address — which is authentic to how
   the phrase is actually used, not just a technical fallback.
@@ -84,17 +85,23 @@ Six fields, single screen (not a multi-step wizard — see rationale below):
 - **Field / job** — short text field, free text (see "Roast Content / Bank"
   — Career jokes interpolate this text directly rather than requiring a
   fixed category picker).
-- **Marital status** — segmented control, four fixed options: Single / In a
-  relationship / Married / "Parents are already asking."
-- **Your one achievement** — the only genuinely open-ended field. Ghost-text
-  examples rotate in the placeholder ("Got promoted? Finally called your mom
-  back?") so it doesn't read as an intimidating blank page. This field is
-  optional and capped at 60 characters (protects the card layout); if left
-  blank, that report-card row is dropped entirely rather than joked about
-  being empty (see "Compassionate copy rule" below). No content/profanity
-  filter — this isn't a public multi-tenant wall, each person only ever
-  sees and shares their own card, so the blast radius of "typed something
-  rude" is the same as typing it into any text field on their own device.
+- **Marital status** — four fixed options: Single / In a relationship /
+  Married / "Parents are already asking." Laid out as a 2×2 grid of tap
+  targets rather than one horizontal segmented row — the longest label
+  ("Parents are already asking") would cramp/shrink in a single-row layout
+  on mobile, undermining the point of using tap targets over a dropdown.
+- **Your one achievement** — the only genuinely open-ended field, labeled
+  "Your one achievement (optional)." Ghost-text examples rotate in the
+  placeholder ("Got promoted? Finally called your mom back?") so it
+  doesn't read as an intimidating blank page. Capped at 60 characters
+  (protects the card layout) with a live character-remaining count shown
+  next to the field, so the limit is visible upfront rather than
+  discovered by hitting a wall mid-thought. If left blank, that
+  report-card row is dropped entirely rather than joked about being empty
+  (see "Compassionate copy rule" below). No content/profanity filter —
+  this isn't a public multi-tenant wall, each person only ever sees and
+  shares their own card, so the blast radius of "typed something rude" is
+  the same as typing it into any text field on their own device.
 
 Rationale for single-screen over a wizard: six short fields is small enough
 that a full stepped wizard (with per-step progress bar) would be
@@ -150,6 +157,9 @@ IMPROVEMENT"). ADHD-pass additions:
 
 - The card animates in on reveal (stamp-thud / flip), not a static snap —
   this is the payoff moment of the whole app and should feel like one.
+- The card has two valid, deliberately-designed layouts — four rows, and
+  three rows when Your Stated Achievement was left blank — not one layout
+  with a gap in it. A three-row card must look intentional, not broken.
 - "Download" and "Roast me again" (regenerate) sit directly under the card,
   equally prominent, no scrolling back to the form required. Regenerating
   keeps the same input and just re-rolls `generateRoast`.
