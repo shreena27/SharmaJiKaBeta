@@ -368,6 +368,26 @@ button[type='submit']:hover,
   white-space: pre-line;
 }
 
+.stamp.glow-pulse {
+  animation: stamp-glow-pulse 420ms ease-out forwards;
+}
+
+.stamp.glow-settled {
+  box-shadow: 0 0 8px 2px var(--glow-gold);
+}
+
+@keyframes stamp-glow-pulse {
+  0% {
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+  60% {
+    box-shadow: 0 0 18px 6px var(--glow-red), 0 0 30px 10px var(--glow-gold);
+  }
+  100% {
+    box-shadow: 0 0 8px 2px var(--glow-gold);
+  }
+}
+
 .card-actions {
   width: 100%;
   max-width: 480px;

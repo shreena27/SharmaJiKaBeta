@@ -118,7 +118,7 @@ export function renderCard(container, result, onRegenerate) {
   container.textContent = '';
 
   const card = addEl(container, 'div', { className: 'report-card' });
-  addEl(card, 'div', { className: 'stamp', text: STAMP_TEXT });
+  const stamp = addEl(card, 'div', { className: 'stamp', text: STAMP_TEXT });
   addEl(card, 'h2', { text: 'Report Card' });
   addEl(card, 'p', { className: 'subtitle', text: `You vs. ${result.rivalLabel}` });
   card.appendChild(buildTable(result));
@@ -132,6 +132,13 @@ export function renderCard(container, result, onRegenerate) {
   void card.offsetWidth;
   card.classList.add('reveal');
 
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reducedMotion) {
+    stamp.classList.add('glow-settled');
+  } else {
+    stamp.classList.add('glow-pulse');
+  }
+
   // Once the animation finishes, swap to a plain settled state (see the
   // .revealed rule in style.css for why) so Download always captures
   // correctly, and only enable Download once that's true. settle() is
@@ -143,6 +150,8 @@ export function renderCard(container, result, onRegenerate) {
     settled = true;
     card.classList.remove('reveal');
     card.classList.add('revealed');
+    stamp.classList.remove('glow-pulse');
+    stamp.classList.add('glow-settled');
     downloadBtn.disabled = false;
     downloadBtn.textContent = DOWNLOAD_LABEL;
   }
