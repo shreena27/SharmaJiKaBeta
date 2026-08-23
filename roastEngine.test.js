@@ -16,6 +16,32 @@ function rowByType(result, rowType) {
   return result.rows.find((r) => r.row === rowType);
 }
 
+test('missing job throws instead of leaking "undefined" into output', () => {
+  const { job, ...rest } = baseInput;
+  assert.throws(() => generateRoast(rest), /job/i);
+});
+
+test('blank/whitespace-only job throws', () => {
+  assert.throws(() => generateRoast({ ...baseInput, job: '   ' }), /job/i);
+});
+
+test('missing age throws', () => {
+  const { age, ...rest } = baseInput;
+  assert.throws(() => generateRoast(rest), /age/i);
+});
+
+test('non-numeric age throws', () => {
+  assert.throws(() => generateRoast({ ...baseInput, age: 'twenty-eight' }), /age/i);
+});
+
+test('NaN age throws', () => {
+  assert.throws(() => generateRoast({ ...baseInput, age: NaN }), /age/i);
+});
+
+test('negative age throws', () => {
+  assert.throws(() => generateRoast({ ...baseInput, age: -5 }), /age/i);
+});
+
 test('full valid input returns all four rows plus a closing remark', () => {
   const result = generateRoast(baseInput);
   assert.equal(result.rows.length, 4);
