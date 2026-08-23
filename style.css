@@ -241,6 +241,17 @@ button[type='submit']:hover {
   animation: card-thud 420ms cubic-bezier(0.2, 1.4, 0.4, 1) forwards;
 }
 
+/* Applied once the reveal animation finishes, replacing .reveal. Settles
+   the card into its final look via a plain (non-animating) rule instead
+   of relying on the animation's forwards fill-mode to hold it -- an
+   element with a live `animation` property confuses html2canvas's
+   capture (used by the Download button) into rendering blank, even long
+   after the animation has visually finished on screen. */
+.report-card.revealed {
+  opacity: 1;
+  transform: none;
+}
+
 @keyframes card-thud {
   0% {
     opacity: 0;
@@ -335,6 +346,47 @@ button[type='submit']:hover {
   text-align: center;
   line-height: 1.1;
   white-space: pre-line;
+}
+
+.card-actions {
+  width: 100%;
+  max-width: 480px;
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.card-actions button {
+  padding: 12px;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  border-radius: 10px;
+  border: 2px solid var(--ink);
+  cursor: pointer;
+}
+
+.card-actions button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.regenerate-btn {
+  background: var(--red);
+  color: #fff;
+}
+
+.regenerate-btn:hover {
+  background: #942a24;
+}
+
+.download-btn {
+  background: #fff;
+  color: var(--ink);
+}
+
+.download-btn:hover {
+  background: var(--gold-dim);
 }
 
 .error-message {

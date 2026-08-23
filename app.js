@@ -46,6 +46,23 @@ function finish() {
   resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+let lastInput = null;
+
+// Re-rolls a new roast for the same inputs, instantly -- no fake delay
+// beat here. That beat earns its keep once, building anticipation for a
+// first-time reveal; replaying it on every "Roast me again" tap would
+// just be friction on a loop that's supposed to feel fast and frictionless.
+function regenerate() {
+  let result;
+  try {
+    result = generateRoast(lastInput);
+  } catch (error) {
+    renderError(`Couldn't generate a roast: ${error.message}`);
+    return;
+  }
+  renderCard(resultEl, result, regenerate);
+}
+
 form.addEventListener('submit', (event) => {
   event.preventDefault();
   const input = readInput();
@@ -73,7 +90,8 @@ form.addEventListener('submit', (event) => {
       finish();
       return;
     }
-    renderCard(resultEl, result);
+    lastInput = input;
+    renderCard(resultEl, result, regenerate);
     finish();
   }, REVEAL_DELAY_MS);
 });
