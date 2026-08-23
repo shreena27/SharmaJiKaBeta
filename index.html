@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Sharma Ji Ka Beta / Ki Beti Roast Generator</title>
+</head>
+<body>
+  <h1>Sharma Ji Ka Beta / Ki Beti Roast Generator</h1>
+
+  <form id="roast-form">
+    <fieldset>
+      <legend>Gender</legend>
+      <label><input type="radio" name="gender" value="beta" checked /> Beta (son)</label>
+      <label><input type="radio" name="gender" value="beti" /> Beti (daughter)</label>
+    </fieldset>
+
+    <p>
+      <label for="name">Name (optional)</label><br />
+      <input type="text" id="name" name="name" maxlength="20" />
+    </p>
+
+    <p>
+      <label for="age">Age</label><br />
+      <input type="number" id="age" name="age" min="0" max="120" required />
+    </p>
+
+    <p>
+      <label for="job">Your field / job</label><br />
+      <input type="text" id="job" name="job" required />
+    </p>
+
+    <fieldset>
+      <legend>Marital status</legend>
+      <label><input type="radio" name="maritalStatus" value="single" checked /> Single</label>
+      <label><input type="radio" name="maritalStatus" value="relationship" /> In a relationship</label>
+      <label><input type="radio" name="maritalStatus" value="married" /> Married</label>
+      <label><input type="radio" name="maritalStatus" value="parentsAsking" /> Parents are already asking</label>
+    </fieldset>
+
+    <p>
+      <label for="achievement">Your one achievement (optional)</label><br />
+      <input type="text" id="achievement" name="achievement" maxlength="60" />
+    </p>
+
+    <button type="submit">Roast me</button>
+  </form>
+
+  <div id="result" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
