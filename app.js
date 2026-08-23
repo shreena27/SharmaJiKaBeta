@@ -15,6 +15,7 @@ const form = document.getElementById('roast-form');
 const submitBtn = document.getElementById('submit-btn');
 const ageInput = document.getElementById('age');
 const ageValueEl = document.getElementById('age-value');
+const jobInput = document.getElementById('job');
 const achievementInput = document.getElementById('achievement');
 const achievementCountEl = document.getElementById('achievement-count');
 const achievementMaxLength = achievementInput.maxLength;
@@ -79,8 +80,15 @@ form.addEventListener('submit', (event) => {
   try {
     validateInput(input);
   } catch {
+    // Point directly at the problem instead of just describing it:
+    // focus() scrolls the job field itself into view, so finish()'s
+    // scroll to #result is skipped here -- the two would fight over
+    // where the page lands. The text error still renders into #result
+    // for anyone who scrolls there; the field-level focus + border is
+    // the primary, immediate signal.
     renderError("Couldn't generate a roast: please fill in your job/field first.");
-    finish();
+    jobInput.classList.add('input-error');
+    jobInput.focus();
     return;
   }
 
@@ -105,6 +113,12 @@ ageInput.addEventListener('input', () => {
   ageValueEl.textContent = ageInput.value;
 });
 ageValueEl.textContent = ageInput.value;
+
+// Job field: clear the error-state border as soon as the visitor starts
+// fixing it, so the red state doesn't linger after the problem is gone.
+jobInput.addEventListener('input', () => {
+  jobInput.classList.remove('input-error');
+});
 
 // Achievement field: live remaining-character count. Counts the
 // normalizeText()-ed length -- the same trim rule roastEngine.js uses to

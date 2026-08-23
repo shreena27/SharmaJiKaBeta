@@ -84,6 +84,15 @@ form {
   outline-offset: 1px;
 }
 
+/* Placed after .field input[type='text'] above so it wins the cascade at
+   equal specificity -- overrides border-color and background on
+   validation failure. #fdeceb matches .error-message's existing
+   background below, so the two red-toned cues read as one system. */
+.field input.input-error {
+  border-color: var(--red);
+  background: #fdeceb;
+}
+
 /* Gender toggle: two big tap targets, no typing required, shown first. */
 .gender-toggle {
   display: grid;
