@@ -62,10 +62,10 @@ function buildRow(rowName, line, ctx) {
 
 function validateInput(input) {
   if (typeof input.job !== 'string' || input.job.trim() === '') {
-    throw new TypeError('generateRoast: input.job is required and must be a non-empty string');
+    throw new TypeError('Job is required and must be a non-empty string');
   }
   if (typeof input.age !== 'number' || !Number.isFinite(input.age) || input.age < 0) {
-    throw new TypeError('generateRoast: input.age is required and must be a non-negative number');
+    throw new TypeError('Age is required and must be a non-negative number');
   }
 }
 
@@ -75,7 +75,7 @@ export function generateRoast(input) {
   const name = (input.name ?? '').trim();
   const achievement = (input.achievement ?? '').trim();
   const ctx = {
-    job: input.job,
+    job: input.job.trim(),
     age: input.age,
     addr: name || ADDRESS_FALLBACK[gender],
     rivalInline: RIVAL_INLINE[gender]

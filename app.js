@@ -7,6 +7,8 @@ const ROW_LABELS = {
   achievement: 'Your Stated Achievement'
 };
 
+const resultEl = document.getElementById('result');
+
 function readInput(form) {
   const data = new FormData(form);
   return {
@@ -20,7 +22,6 @@ function readInput(form) {
 }
 
 function renderResult(result) {
-  const resultEl = document.getElementById('result');
   resultEl.textContent = '';
 
   const heading = document.createElement('p');
@@ -29,7 +30,8 @@ function renderResult(result) {
 
   for (const row of result.rows) {
     const p = document.createElement('p');
-    p.textContent = `${ROW_LABELS[row.row]} — ${result.rivalLabel}: ${row.rival} | You: ${row.you}`;
+    const label = ROW_LABELS[row.row] ?? row.row;
+    p.textContent = `${label} — ${result.rivalLabel}: ${row.rival} | You: ${row.you}`;
     resultEl.appendChild(p);
   }
 
@@ -39,7 +41,6 @@ function renderResult(result) {
 }
 
 function renderError(message) {
-  const resultEl = document.getElementById('result');
   resultEl.textContent = message;
 }
 
@@ -47,10 +48,14 @@ const form = document.getElementById('roast-form');
 form.addEventListener('submit', (event) => {
   event.preventDefault();
   const input = readInput(form);
+
+  let result;
   try {
-    const result = generateRoast(input);
-    renderResult(result);
+    result = generateRoast(input);
   } catch (error) {
     renderError(`Couldn't generate a roast: ${error.message}`);
+    return;
   }
+
+  renderResult(result);
 });

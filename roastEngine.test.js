@@ -141,6 +141,13 @@ test('job text is interpolated verbatim into the career row', () => {
   assert.ok(row.you.includes('Underwater Basket Weaver'));
 });
 
+test('leading/trailing whitespace in job is trimmed before interpolation', () => {
+  const result = generateRoast({ ...baseInput, job: '  Data Analyst  ' });
+  const row = rowByType(result, 'career');
+  assert.ok(row.you.includes("'Data Analyst'"));
+  assert.ok(!row.you.includes(' Data Analyst '));
+});
+
 test('achievement row echoes the literal achievement text with no leftover tokens', () => {
   const result = generateRoast({ ...baseInput, achievement: 'Ran a 5k' });
   const row = rowByType(result, 'achievement');
