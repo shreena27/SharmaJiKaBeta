@@ -7,6 +7,7 @@ const ROW_LABELS = {
 
 const STAMP_TEXT = 'NEEDS\nIMPROVEMENT';
 const DOWNLOAD_LABEL = 'Download';
+const PREPARING_LABEL = 'Get ready…';
 // The reveal animation is 420ms; if `animationend` hasn't fired by this
 // point (backgrounded tab, a browser/extension quirk that neutralizes the
 // animation, etc.) settle the card anyway so Download never stays
@@ -67,11 +68,15 @@ function buildActions(card, onRegenerate) {
   regenerateBtn.type = 'button';
   regenerateBtn.addEventListener('click', onRegenerate);
 
-  const downloadBtn = addEl(actions, 'button', { className: 'download-btn', text: DOWNLOAD_LABEL });
+  const downloadBtn = addEl(actions, 'button', { className: 'download-btn', text: PREPARING_LABEL });
   downloadBtn.type = 'button';
   // Disabled until the reveal animation settles: html2canvas renders a
   // blank image if the captured element still has a live CSS `animation`
-  // property, even one that's visually finished but not yet cleared.
+  // property, even one that's visually finished but not yet cleared. Shows
+  // an explicit "Get ready…" label rather than relying on the 60%-opacity
+  // dim alone (.card-actions button:disabled in style.css) -- a passive
+  // dim is easy to miss under a fast/impulsive tap, and a tap that gets no
+  // response at all reads as broken rather than busy.
   downloadBtn.disabled = true;
 
   // Ordinary closure variable instead of a property stashed on the button
@@ -139,6 +144,7 @@ export function renderCard(container, result, onRegenerate) {
     card.classList.remove('reveal');
     card.classList.add('revealed');
     downloadBtn.disabled = false;
+    downloadBtn.textContent = DOWNLOAD_LABEL;
   }
   card.addEventListener('animationend', settle, { once: true });
   setTimeout(settle, SETTLE_FALLBACK_MS);
