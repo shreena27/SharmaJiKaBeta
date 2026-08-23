@@ -7,6 +7,8 @@
   --gold: #d19a2b;
   --gold-dim: #f1ddac;
   --green: #3f6b4a;
+  --glow-gold: rgba(209, 154, 43, 0.55);
+  --glow-red: rgba(176, 52, 45, 0.55);
   --font-display: 'Kalam', cursive;
   --font-body: 'Poppins', system-ui, sans-serif;
 }
@@ -166,6 +168,28 @@ form {
   cursor: pointer;
   background: #fff;
   min-height: 56px;
+}
+
+/* Sticker-shadow system: hard, non-blurred offset shadow + a press-down
+   nudge on :active, extending the form's existing 6px 6px 0 hard-shadow
+   language (see the `form` rule above) to individually-tappable elements
+   that didn't have it yet. */
+.gender-toggle .toggle-btn,
+.marital-grid .tile,
+button[type='submit'],
+.regenerate-btn,
+.download-btn {
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 100ms ease, box-shadow 100ms ease;
+}
+
+.gender-toggle .toggle-btn:active,
+.marital-grid .tile:active,
+button[type='submit']:active,
+.regenerate-btn:active,
+.download-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
 }
 
 .char-count {
