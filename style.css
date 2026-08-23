@@ -1,12 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Poppins:wght@400;600;700&display=swap');
-
 :root {
   --paper: #faf6ec;
   --paper-line: #e3d9bf;
   --ink: #2c2620;
   --ink-soft: #5c5346;
   --red: #b0342d;
-  --red-dim: #d98a86;
   --gold: #d19a2b;
   --gold-dim: #f1ddac;
   --green: #3f6b4a;
@@ -59,12 +56,15 @@ form {
 
 .field {
   margin-bottom: 20px;
+  border: none;
+  padding: 0;
 }
 
-.field label.field-label {
+.field .field-label {
   display: block;
   font-weight: 600;
   margin-bottom: 6px;
+  padding: 0;
 }
 
 .field input[type='text'] {
@@ -80,12 +80,6 @@ form {
 .field input[type='text']:focus {
   outline: 3px solid var(--gold);
   outline-offset: 1px;
-}
-
-.hint {
-  font-size: 0.8rem;
-  color: var(--ink-soft);
-  margin-top: 4px;
 }
 
 /* Gender toggle: two big tap targets, no typing required, shown first. */
@@ -278,6 +272,7 @@ button[type='submit']:hover {
 .card-table {
   width: 100%;
   border-collapse: collapse;
+  table-layout: fixed;
 }
 
 .card-table th {
@@ -295,6 +290,8 @@ button[type='submit']:hover {
   padding: 10px 6px;
   border-bottom: 1px dashed var(--paper-line);
   font-size: 0.92rem;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .card-table td.subject {
@@ -337,6 +334,7 @@ button[type='submit']:hover {
   opacity: 0.85;
   text-align: center;
   line-height: 1.1;
+  white-space: pre-line;
 }
 
 .error-message {

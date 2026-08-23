@@ -60,7 +60,7 @@ function buildRow(rowName, line, ctx) {
   };
 }
 
-function validateInput(input) {
+export function validateInput(input) {
   if (typeof input.job !== 'string' || input.job.trim() === '') {
     throw new TypeError('Job is required and must be a non-empty string');
   }

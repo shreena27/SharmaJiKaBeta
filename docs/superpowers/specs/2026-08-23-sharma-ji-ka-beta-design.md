@@ -81,7 +81,10 @@ Six fields, single screen (not a multi-step wizard — see rationale below):
   personalize lines ("Beta, tumne..."); if left blank, lines fall back to
   plain "Beta"/"Beti" as the form of address — which is authentic to how
   the phrase is actually used, not just a technical fallback.
-- **Age** — a slider or stepper, not open number entry.
+- **Age** — a slider, not open number entry. Bounded 15-75 (implementation
+  decision, not user-facing text): the roast content (career, marriage,
+  independence jokes) targets working/dating-age adults, so this isn't a
+  meaningful restriction for the tool's actual audience.
 - **Field / job** — short text field, free text (see "Roast Content / Bank"
   — Career jokes interpolate this text directly rather than requiring a
   fixed category picker).

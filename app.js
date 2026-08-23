@@ -1,8 +1,7 @@
-import { generateRoast } from './roastEngine.js';
+import { generateRoast, validateInput } from './roastEngine.js';
 import { renderCard } from './cardRenderer.js';
 
 const REVEAL_DELAY_MS = 550;
-const ACHIEVEMENT_MAX_LENGTH = 60;
 const ACHIEVEMENT_EXAMPLES = [
   'Got promoted?',
   'Finally called your mom back?',
@@ -13,10 +12,12 @@ const ACHIEVEMENT_EXAMPLES = [
 ];
 
 const form = document.getElementById('roast-form');
+const submitBtn = document.getElementById('submit-btn');
 const ageInput = document.getElementById('age');
 const ageValueEl = document.getElementById('age-value');
 const achievementInput = document.getElementById('achievement');
 const achievementCountEl = document.getElementById('achievement-count');
+const achievementMaxLength = achievementInput.maxLength;
 const consultingEl = document.getElementById('consulting');
 const resultEl = document.getElementById('result');
 
@@ -40,11 +41,26 @@ function renderError(message) {
   resultEl.appendChild(p);
 }
 
+function finish() {
+  submitBtn.disabled = false;
+  resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
 form.addEventListener('submit', (event) => {
   event.preventDefault();
   const input = readInput();
 
-  resultEl.textContent = '';
+  // Validate synchronously so an empty job field is rejected immediately,
+  // not after sitting through the fake "Consulting Sharma ji..." delay.
+  try {
+    validateInput(input);
+  } catch {
+    renderError("Couldn't generate a roast: please fill in your job/field first.");
+    resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  }
+
+  submitBtn.disabled = true;
   consultingEl.classList.remove('hidden');
 
   setTimeout(() => {
@@ -54,11 +70,11 @@ form.addEventListener('submit', (event) => {
       result = generateRoast(input);
     } catch (error) {
       renderError(`Couldn't generate a roast: ${error.message}`);
-      resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      finish();
       return;
     }
     renderCard(resultEl, result);
-    resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    finish();
   }, REVEAL_DELAY_MS);
 });
 
@@ -66,17 +82,21 @@ form.addEventListener('submit', (event) => {
 ageInput.addEventListener('input', () => {
   ageValueEl.textContent = ageInput.value;
 });
+ageValueEl.textContent = ageInput.value;
 
-// Achievement field: live remaining-character count.
+// Achievement field: live remaining-character count. Counts the trimmed
+// length, matching roastEngine.js's own trim-before-checking rule, so a
+// whitespace-only value doesn't claim characters it won't actually use.
 function updateAchievementCount() {
-  const remaining = ACHIEVEMENT_MAX_LENGTH - achievementInput.value.length;
+  const remaining = achievementMaxLength - achievementInput.value.trim().length;
   achievementCountEl.textContent = `${remaining} characters left`;
   achievementCountEl.classList.toggle('warn', remaining <= 10);
 }
 achievementInput.addEventListener('input', updateAchievementCount);
 updateAchievementCount();
 
-// Achievement field: rotating ghost-text example prompts while empty.
+// Achievement field: rotating ghost-text example prompts while empty and
+// not focused (so it doesn't change under the user's cursor mid-thought).
 let exampleIndex = 0;
 setInterval(() => {
   if (achievementInput.value.length > 0 || document.activeElement === achievementInput) {

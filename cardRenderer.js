@@ -54,7 +54,6 @@ function buildTable(result) {
 // one" state to fall out of sync.
 export function renderCard(container, result) {
   container.textContent = '';
-  container.classList.remove('reveal');
 
   const card = document.createElement('div');
   card.className = 'report-card';

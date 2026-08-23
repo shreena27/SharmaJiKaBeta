@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { generateRoast } from './roastEngine.js';
+import { generateRoast, validateInput } from './roastEngine.js';
 import roastBank from './roastBank.json' with { type: 'json' };
 
 const baseInput = {
@@ -15,6 +15,11 @@ const baseInput = {
 function rowByType(result, rowType) {
   return result.rows.find((r) => r.row === rowType);
 }
+
+test('validateInput is exported so app.js can pre-check synchronously before the reveal delay', () => {
+  assert.doesNotThrow(() => validateInput(baseInput));
+  assert.throws(() => validateInput({ ...baseInput, job: '' }), /job/i);
+});
 
 test('missing job throws instead of leaking "undefined" into output', () => {
   const { job, ...rest } = baseInput;

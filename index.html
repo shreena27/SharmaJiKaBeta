@@ -2,11 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Sharma Ji Ka Beta / Ki Beti Roast Generator</title>
   <meta name="description" content="Every Indian parent's favorite comparison, now automated. Get roasted against the mythical, always-successful Sharma Ji Ka Beta / Ki Beti." />
   <meta property="og:title" content="Sharma Ji Ka Beta / Ki Beti Roast Generator" />
   <meta property="og:description" content="Every Indian parent's favorite comparison, now automated." />
   <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Poppins:wght@400;600;700&display=swap" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -14,8 +18,8 @@
   <p class="tagline">Every Indian parent's favorite comparison, now automated.</p>
 
   <form id="roast-form">
-    <div class="field">
-      <span class="field-label">Gender</span>
+    <fieldset class="field">
+      <legend class="field-label">Gender</legend>
       <div class="gender-toggle">
         <label>
           <input type="radio" name="gender" value="beta" checked />
@@ -26,7 +30,7 @@
           <span class="toggle-btn">Beti (daughter)</span>
         </label>
       </div>
-    </div>
+    </fieldset>
 
     <div class="field">
       <label class="field-label" for="name">Name (optional)</label>
@@ -46,8 +50,8 @@
       <input type="text" id="job" name="job" />
     </div>
 
-    <div class="field">
-      <span class="field-label">Marital status</span>
+    <fieldset class="field">
+      <legend class="field-label">Marital status</legend>
       <div class="marital-grid">
         <label>
           <input type="radio" name="maritalStatus" value="single" checked />
@@ -66,19 +70,19 @@
           <span class="tile">Parents are already asking</span>
         </label>
       </div>
-    </div>
+    </fieldset>
 
     <div class="field">
       <label class="field-label" for="achievement">Your one achievement (optional)</label>
       <input type="text" id="achievement" name="achievement" maxlength="60" />
-      <div class="char-count" id="achievement-count">60 characters left</div>
+      <div class="char-count" id="achievement-count" aria-live="polite">60 characters left</div>
     </div>
 
-    <button type="submit">Roast me 🔥</button>
+    <button type="submit" id="submit-btn">Roast me 🔥</button>
   </form>
 
-  <p class="consulting hidden" id="consulting">Consulting Sharma ji&hellip;</p>
-  <div id="result"></div>
+  <p class="consulting hidden" id="consulting" aria-live="polite">Consulting Sharma ji&hellip;</p>
+  <div id="result" aria-live="polite"></div>
 
   <script type="module" src="app.js"></script>
 </body>
