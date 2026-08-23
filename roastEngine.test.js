@@ -69,32 +69,22 @@ test('whitespace-only achievement is treated as blank', () => {
   assert.equal(rowByType(result, 'achievement'), undefined);
 });
 
-for (const [age, bracket] of [[19, 'under25'], [24, 'under25'], [25, '25to32'], [32, '25to32'], [33, '33plus'], [50, '33plus']]) {
-  test(`age ${age} selects the ${bracket} bracket for beta`, () => {
-    const result = generateRoast({ ...baseInput, gender: 'beta', age });
-    const row = rowByType(result, 'ageAchievement');
-    const pool = roastBank.ageAchievement.beta[bracket];
-    const matches = pool.some(
-      (line) =>
-        row.rival === line.rival.replace('{age}', String(age)) &&
-        row.you === line.you.replace('{age}', String(age))
-    );
-    assert.ok(matches, `expected a line from bracket ${bracket}`);
-  });
-}
+const AGE_BRACKET_CASES = [[19, 'under25'], [24, 'under25'], [25, '25to32'], [32, '25to32'], [33, '33plus'], [50, '33plus']];
 
-for (const [age, bracket] of [[19, 'under25'], [24, 'under25'], [25, '25to32'], [32, '25to32'], [33, '33plus'], [50, '33plus']]) {
-  test(`age ${age} selects the ${bracket} bracket for beti`, () => {
-    const result = generateRoast({ ...baseInput, gender: 'beti', age });
-    const row = rowByType(result, 'ageAchievement');
-    const pool = roastBank.ageAchievement.beti[bracket];
-    const matches = pool.some(
-      (line) =>
-        row.rival === line.rival.replace('{age}', String(age)) &&
-        row.you === line.you.replace('{age}', String(age))
-    );
-    assert.ok(matches, `expected a line from bracket ${bracket}`);
-  });
+for (const gender of ['beta', 'beti']) {
+  for (const [age, bracket] of AGE_BRACKET_CASES) {
+    test(`age ${age} selects the ${bracket} bracket for ${gender}`, () => {
+      const result = generateRoast({ ...baseInput, gender, age });
+      const row = rowByType(result, 'ageAchievement');
+      const pool = roastBank.ageAchievement[gender][bracket];
+      const matches = pool.some(
+        (line) =>
+          row.rival === line.rival.replace('{age}', String(age)) &&
+          row.you === line.you.replace('{age}', String(age))
+      );
+      assert.ok(matches, `expected a line from bracket ${bracket}`);
+    });
+  }
 }
 
 for (const gender of ['beta', 'beti']) {

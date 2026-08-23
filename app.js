@@ -1,4 +1,4 @@
-import { generateRoast, validateInput } from './roastEngine.js';
+import { generateRoast, validateInput, normalizeText } from './roastEngine.js';
 import { renderCard } from './cardRenderer.js';
 
 const REVEAL_DELAY_MS = 550;
@@ -46,6 +46,18 @@ function finish() {
   resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+// Shared by the submit handler and regenerate(): runs generateRoast and
+// renders an error in place of a result on failure, so both callers get
+// identical error handling from one place instead of two hand-copies.
+function tryGenerateRoast(input) {
+  try {
+    return generateRoast(input);
+  } catch (error) {
+    renderError(`Couldn't generate a roast: ${error.message}`);
+    return null;
+  }
+}
+
 let lastInput = null;
 
 // Re-rolls a new roast for the same inputs, instantly -- no fake delay
@@ -53,13 +65,8 @@ let lastInput = null;
 // first-time reveal; replaying it on every "Roast me again" tap would
 // just be friction on a loop that's supposed to feel fast and frictionless.
 function regenerate() {
-  let result;
-  try {
-    result = generateRoast(lastInput);
-  } catch (error) {
-    renderError(`Couldn't generate a roast: ${error.message}`);
-    return;
-  }
+  const result = tryGenerateRoast(lastInput);
+  if (!result) return;
   renderCard(resultEl, result, regenerate);
 }
 
@@ -73,7 +80,7 @@ form.addEventListener('submit', (event) => {
     validateInput(input);
   } catch {
     renderError("Couldn't generate a roast: please fill in your job/field first.");
-    resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    finish();
     return;
   }
 
@@ -82,11 +89,8 @@ form.addEventListener('submit', (event) => {
 
   setTimeout(() => {
     consultingEl.classList.add('hidden');
-    let result;
-    try {
-      result = generateRoast(input);
-    } catch (error) {
-      renderError(`Couldn't generate a roast: ${error.message}`);
+    const result = tryGenerateRoast(input);
+    if (!result) {
       finish();
       return;
     }
@@ -102,11 +106,12 @@ ageInput.addEventListener('input', () => {
 });
 ageValueEl.textContent = ageInput.value;
 
-// Achievement field: live remaining-character count. Counts the trimmed
-// length, matching roastEngine.js's own trim-before-checking rule, so a
-// whitespace-only value doesn't claim characters it won't actually use.
+// Achievement field: live remaining-character count. Counts the
+// normalizeText()-ed length -- the same trim rule roastEngine.js uses to
+// decide whether achievement is blank -- so a whitespace-only value
+// doesn't claim characters it won't actually use.
 function updateAchievementCount() {
-  const remaining = achievementMaxLength - achievementInput.value.trim().length;
+  const remaining = achievementMaxLength - normalizeText(achievementInput.value).length;
   achievementCountEl.textContent = `${remaining} characters left`;
   achievementCountEl.classList.toggle('warn', remaining <= 10);
 }

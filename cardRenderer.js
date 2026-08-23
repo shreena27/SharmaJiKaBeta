@@ -1,6 +1,6 @@
 const ROW_LABELS = {
   career: 'Career',
-  ageAchievement: 'Life Achievement',
+  ageAchievement: 'Age Achievement',
   maritalStatus: 'Marital Status',
   achievement: 'Your Achievement'
 };
@@ -13,99 +13,90 @@ const DOWNLOAD_LABEL = 'Download';
 // permanently disabled.
 const SETTLE_FALLBACK_MS = 700;
 
+// Creates `tag`, sets its className/textContent (when given), appends it to
+// `parent`, and returns it -- the one-liner every element in this card is
+// built from, so callers read as a flat list of what the markup contains.
+function addEl(parent, tag, { className, text } = {}) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (text != null) el.textContent = text;
+  parent.appendChild(el);
+  return el;
+}
+
 function buildTable(result) {
   const table = document.createElement('table');
   table.className = 'card-table';
 
-  const thead = document.createElement('thead');
-  thead.innerHTML = `
-    <tr>
-      <th scope="col">Subject</th>
-      <th scope="col">${result.rivalLabel}</th>
-      <th scope="col">You</th>
-    </tr>
-  `;
-  table.appendChild(thead);
-
-  const tbody = document.createElement('tbody');
-  for (const row of result.rows) {
-    const tr = document.createElement('tr');
-
-    const subject = document.createElement('td');
-    subject.className = 'subject';
-    subject.textContent = ROW_LABELS[row.row] ?? row.row;
-    tr.appendChild(subject);
-
-    const rivalCell = document.createElement('td');
-    rivalCell.className = 'rival-cell';
-    rivalCell.textContent = row.rival;
-    tr.appendChild(rivalCell);
-
-    const youCell = document.createElement('td');
-    youCell.className = 'you-cell';
-    youCell.textContent = row.you;
-    tr.appendChild(youCell);
-
-    tbody.appendChild(tr);
+  const headRow = addEl(addEl(table, 'thead'), 'tr');
+  for (const text of ['Subject', result.rivalLabel, 'You']) {
+    addEl(headRow, 'th', { text }).setAttribute('scope', 'col');
   }
-  table.appendChild(tbody);
+
+  const tbody = addEl(table, 'tbody');
+  for (const row of result.rows) {
+    const tr = addEl(tbody, 'tr');
+    addEl(tr, 'td', { className: 'subject', text: ROW_LABELS[row.row] ?? row.row });
+    addEl(tr, 'td', { className: 'rival-cell', text: row.rival });
+    addEl(tr, 'td', { className: 'you-cell', text: row.you });
+  }
 
   return table;
 }
 
-async function downloadCard(cardEl, downloadBtn, regenerateBtn) {
-  // A fresh attempt always wins: cancel any pending "revert to Download"
-  // timer from a previous failed attempt so it can't stomp this attempt's
-  // text later, whether this one fails too or succeeds quickly.
-  clearTimeout(downloadBtn._revertTimeoutId);
-
-  downloadBtn.disabled = true;
-  regenerateBtn.disabled = true; // regenerating mid-capture would detach cardEl
-  downloadBtn.textContent = 'Saving…';
-  try {
-    const canvas = await window.html2canvas(cardEl, {
-      // Read the card's own live background instead of hardcoding a
-      // second copy of the CSS value, so the two can't drift apart.
-      backgroundColor: getComputedStyle(cardEl).backgroundColor,
-      scale: 2
-    });
-    const link = document.createElement('a');
-    link.download = 'sharma-ji-ka-beta-roast.png';
-    link.href = canvas.toDataURL('image/png');
-    link.click();
-    downloadBtn.textContent = DOWNLOAD_LABEL;
-  } catch {
-    downloadBtn.textContent = "Couldn't save — try again";
-    downloadBtn._revertTimeoutId = setTimeout(() => {
-      downloadBtn.textContent = DOWNLOAD_LABEL;
-    }, 2000);
-  } finally {
-    downloadBtn.disabled = false;
-    regenerateBtn.disabled = false;
-  }
+// Captures `cardEl` to a PNG via html2canvas and triggers a browser
+// download of it. Pure capture-and-save -- the caller owns button state.
+async function downloadCard(cardEl) {
+  const canvas = await window.html2canvas(cardEl, {
+    // Read the card's own live background instead of hardcoding a second
+    // copy of the CSS value, so the two can't drift apart.
+    backgroundColor: getComputedStyle(cardEl).backgroundColor,
+    scale: 2
+  });
+  const link = document.createElement('a');
+  link.download = 'sharma-ji-ka-beta-roast.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
 }
 
 function buildActions(card, onRegenerate) {
   const actions = document.createElement('div');
   actions.className = 'card-actions';
 
-  const regenerateBtn = document.createElement('button');
+  const regenerateBtn = addEl(actions, 'button', { className: 'regenerate-btn', text: 'Roast me again 🔥' });
   regenerateBtn.type = 'button';
-  regenerateBtn.className = 'regenerate-btn';
-  regenerateBtn.textContent = 'Roast me again 🔥';
   regenerateBtn.addEventListener('click', onRegenerate);
-  actions.appendChild(regenerateBtn);
 
-  const downloadBtn = document.createElement('button');
+  const downloadBtn = addEl(actions, 'button', { className: 'download-btn', text: DOWNLOAD_LABEL });
   downloadBtn.type = 'button';
-  downloadBtn.className = 'download-btn';
-  downloadBtn.textContent = DOWNLOAD_LABEL;
   // Disabled until the reveal animation settles: html2canvas renders a
   // blank image if the captured element still has a live CSS `animation`
   // property, even one that's visually finished but not yet cleared.
   downloadBtn.disabled = true;
-  downloadBtn.addEventListener('click', () => downloadCard(card, downloadBtn, regenerateBtn));
-  actions.appendChild(downloadBtn);
+
+  // Ordinary closure variable instead of a property stashed on the button
+  // element -- a fresh attempt always wins, so a pending "revert to
+  // Download" timer from a previous failed attempt is cancelled here
+  // before it can stomp this attempt's text later.
+  let revertTimeoutId = null;
+  downloadBtn.addEventListener('click', async () => {
+    clearTimeout(revertTimeoutId);
+    downloadBtn.disabled = true;
+    regenerateBtn.disabled = true; // regenerating mid-capture would detach card
+    downloadBtn.textContent = 'Saving…';
+    try {
+      await downloadCard(card);
+      downloadBtn.textContent = DOWNLOAD_LABEL;
+    } catch {
+      downloadBtn.textContent = "Couldn't save — try again";
+      revertTimeoutId = setTimeout(() => {
+        downloadBtn.textContent = DOWNLOAD_LABEL;
+      }, 2000);
+    } finally {
+      downloadBtn.disabled = false;
+      regenerateBtn.disabled = false;
+    }
+  });
 
   return { actions, downloadBtn };
 }
@@ -121,31 +112,12 @@ function buildActions(card, onRegenerate) {
 export function renderCard(container, result, onRegenerate) {
   container.textContent = '';
 
-  const card = document.createElement('div');
-  card.className = 'report-card';
-
-  const stamp = document.createElement('div');
-  stamp.className = 'stamp';
-  stamp.textContent = STAMP_TEXT;
-  card.appendChild(stamp);
-
-  const heading = document.createElement('h2');
-  heading.textContent = 'Report Card';
-  card.appendChild(heading);
-
-  const subtitle = document.createElement('p');
-  subtitle.className = 'subtitle';
-  subtitle.textContent = `You vs. ${result.rivalLabel}`;
-  card.appendChild(subtitle);
-
+  const card = addEl(container, 'div', { className: 'report-card' });
+  addEl(card, 'div', { className: 'stamp', text: STAMP_TEXT });
+  addEl(card, 'h2', { text: 'Report Card' });
+  addEl(card, 'p', { className: 'subtitle', text: `You vs. ${result.rivalLabel}` });
   card.appendChild(buildTable(result));
-
-  const closing = document.createElement('p');
-  closing.className = 'closing-remark';
-  closing.textContent = result.closingRemark;
-  card.appendChild(closing);
-
-  container.appendChild(card);
+  addEl(card, 'p', { className: 'closing-remark', text: result.closingRemark });
   const { actions, downloadBtn } = buildActions(card, onRegenerate);
   container.appendChild(actions);
 

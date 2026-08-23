@@ -1,28 +1,26 @@
 import roastBank from './roastBank.json' with { type: 'json' };
 
-const RIVAL_LABEL = {
-  beta: 'Sharma Ji Ka Beta',
-  beti: 'Sharma Ji Ki Beti'
-};
-
-const RIVAL_INLINE = {
-  beta: 'Sharma ji ka beta',
-  beti: 'Sharma ji ki beti'
-};
-
-const ADDRESS_FALLBACK = {
-  beta: 'Beta',
-  beti: 'Beti'
+const GENDER = {
+  beta: { label: 'Sharma Ji Ka Beta', inline: 'Sharma ji ka beta', fallback: 'Beta' },
+  beti: { label: 'Sharma Ji Ki Beti', inline: 'Sharma ji ki beti', fallback: 'Beti' }
 };
 
 function normalizeGender(gender) {
   return gender === 'beti' ? 'beti' : 'beta';
 }
 
+const AGE_BRACKETS = [
+  { key: 'under25', max: 24 },
+  { key: '25to32', max: 32 },
+  { key: '33plus', max: Infinity }
+];
+
 function ageBracket(age) {
-  if (age < 25) return 'under25';
-  if (age <= 32) return '25to32';
-  return '33plus';
+  return AGE_BRACKETS.find((bracket) => age <= bracket.max).key;
+}
+
+export function normalizeText(value) {
+  return (value ?? '').trim();
 }
 
 function pickRandom(pool) {
@@ -72,13 +70,13 @@ export function validateInput(input) {
 export function generateRoast(input) {
   validateInput(input);
   const gender = normalizeGender(input.gender);
-  const name = (input.name ?? '').trim();
-  const achievement = (input.achievement ?? '').trim();
+  const name = normalizeText(input.name);
+  const achievement = normalizeText(input.achievement);
   const ctx = {
-    job: input.job.trim(),
+    job: normalizeText(input.job),
     age: input.age,
-    addr: name || ADDRESS_FALLBACK[gender],
-    rivalInline: RIVAL_INLINE[gender]
+    addr: name || GENDER[gender].fallback,
+    rivalInline: GENDER[gender].inline
   };
 
   const careerPool = roastBank.career[gender];
@@ -111,7 +109,7 @@ export function generateRoast(input) {
   const closingTemplate = pickRandom(roastBank.closingRemarks);
 
   return {
-    rivalLabel: RIVAL_LABEL[gender],
+    rivalLabel: GENDER[gender].label,
     rows,
     closingRemark: interpolate(closingTemplate, ctx)
   };

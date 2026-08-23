@@ -89,7 +89,11 @@ form {
   gap: 10px;
 }
 
-.gender-toggle input {
+/* Visually-hidden radio input + checked/focus-visible states: shared with
+   .marital-grid input below so the two tap-target patterns can't drift out
+   of sync -- one declaration each, not two copies. */
+.gender-toggle input,
+.marital-grid input {
   position: absolute;
   opacity: 0;
   width: 1px;
@@ -109,12 +113,14 @@ form {
   text-align: center;
 }
 
-.gender-toggle input:checked + .toggle-btn {
+.gender-toggle input:checked + .toggle-btn,
+.marital-grid input:checked + .tile {
   background: var(--gold);
   border-color: var(--red);
 }
 
-.gender-toggle input:focus-visible + .toggle-btn {
+.gender-toggle input:focus-visible + .toggle-btn,
+.marital-grid input:focus-visible + .tile {
   outline: 3px solid var(--gold);
   outline-offset: 2px;
 }
@@ -147,13 +153,6 @@ form {
   gap: 10px;
 }
 
-.marital-grid input {
-  position: absolute;
-  opacity: 0;
-  width: 1px;
-  height: 1px;
-}
-
 .marital-grid .tile {
   display: flex;
   align-items: center;
@@ -167,16 +166,6 @@ form {
   cursor: pointer;
   background: #fff;
   min-height: 56px;
-}
-
-.marital-grid input:checked + .tile {
-  background: var(--gold);
-  border-color: var(--red);
-}
-
-.marital-grid input:focus-visible + .tile {
-  outline: 3px solid var(--gold);
-  outline-offset: 2px;
 }
 
 .char-count {
