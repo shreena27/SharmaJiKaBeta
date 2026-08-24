@@ -8,7 +8,15 @@
       { "rival": "Got transferred to the US office within a year", "you": "Still '{job}', still asking mummy what's for dinner" },
       { "rival": "CA, cleared in the first attempt, works at a Big 4", "you": "Still '{job}' and you call spreadsheets 'finance experience'" },
       { "rival": "Cracked the CAT with a 99.9 percentile, now at an IIM", "you": "Still '{job}' and your resume still says 'quick learner'" },
-      { "rival": "Freelances on the side and still out-earns his own salary", "you": "Still '{job}' and your side hustle is a Duolingo streak" }
+      { "rival": "Freelances on the side and still out-earns his own salary", "you": "Still '{job}' and your side hustle is a Duolingo streak" },
+      { "rival": "Bought his own office chair on Day 1, ergonomic and everything", "you": "Still '{job}' and your chair is a gaming one from three houses ago" },
+      { "rival": "Got a signing bonus bigger than your entire savings", "you": "Still '{job}' and your savings account has a poem in it, not money" },
+      { "rival": "Consults for two companies on the side, both paying", "you": "Still '{job}' and your side project has been 'launching soon' for a year" },
+      { "rival": "Was headhunted, didn't even apply", "you": "Still '{job}' and you refresh job portals like it's a hobby" },
+      { "rival": "Has a corner office before turning 30", "you": "Still '{job}' and your desk is next to the printer that jams" },
+      { "rival": "Speaks fluent 'boardroom' now, whatever that means", "you": "Still '{job}' and you mute yourself in every meeting" },
+      { "rival": "Got promoted twice before his one-year review", "you": "Still '{job}' and your one-year review is next month, you're nervous" },
+      { "rival": "His résumé needs no summary, the résumé is the summary", "you": "Still '{job}' and your résumé has a 'summary' that summarizes nothing" }
     ],
     "beti": [
       { "rival": "Already Director at 26, own team of 40", "you": "Still '{job}' — sunte hain wahan promotion bhi milta hai, {addr}." },
@@ -18,7 +26,15 @@
       { "rival": "Settled abroad within a year of joining", "you": "Still '{job}', still asking mummy what's for dinner" },
       { "rival": "CA, cleared in the first attempt, works at a Big 4", "you": "Still '{job}' and you call spreadsheets 'finance experience'" },
       { "rival": "Cracked the CAT with a 99.9 percentile, now at an IIM", "you": "Still '{job}' and your resume still says 'quick learner'" },
-      { "rival": "Freelances on the side and still out-earns her own salary", "you": "Still '{job}' and your side hustle is a Duolingo streak" }
+      { "rival": "Freelances on the side and still out-earns her own salary", "you": "Still '{job}' and your side hustle is a Duolingo streak" },
+      { "rival": "Bought her own office chair on Day 1, ergonomic and everything", "you": "Still '{job}' and your chair is a gaming one from three houses ago" },
+      { "rival": "Got a signing bonus bigger than your entire savings", "you": "Still '{job}' and your savings account has a poem in it, not money" },
+      { "rival": "Consults for two companies on the side, both paying", "you": "Still '{job}' and your side project has been 'launching soon' for a year" },
+      { "rival": "Was headhunted, didn't even apply", "you": "Still '{job}' and you refresh job portals like it's a hobby" },
+      { "rival": "Has a corner office before turning 30", "you": "Still '{job}' and your desk is next to the printer that jams" },
+      { "rival": "Speaks fluent 'boardroom' now, whatever that means", "you": "Still '{job}' and you mute yourself in every meeting" },
+      { "rival": "Got promoted twice before her one-year review", "you": "Still '{job}' and your one-year review is next month, you're nervous" },
+      { "rival": "Her résumé needs no summary, the résumé is the summary", "you": "Still '{job}' and your résumé has a 'summary' that summarizes nothing" }
     ]
   },
   "ageAchievement": {
@@ -31,7 +47,15 @@
         { "rival": "Published a research paper at 23", "you": "You are {age} and your last WhatsApp status was a meme" },
         { "rival": "Interned at three companies before graduating", "you": "You are {age} and your resume has one bullet point, in Comic Sans" },
         { "rival": "Won a national-level hackathon in his second year", "you": "You are {age} and you once won a free samosa in a raffle" },
-        { "rival": "Already has 50,000 followers teaching people how to study", "you": "You are {age} and you still haven't finished that one online course" }
+        { "rival": "Already has 50,000 followers teaching people how to study", "you": "You are {age} and you still haven't finished that one online course" },
+        { "rival": "Landed a remote job for a US company, still in college", "you": "You are {age} and 'remote work' means working from your bed at noon" },
+        { "rival": "Started angel investing with his own money", "you": "You are {age} and you invested in a phone case with a discount code" },
+        { "rival": "Has a LinkedIn 'Open to Work' banner nobody's ever seen — he's never needed one", "you": "You are {age} and your 'Open to Work' banner has been up since March" },
+        { "rival": "Runs a YouTube channel with actual sponsors", "you": "You are {age} and your last video got 4 views, 2 from your mother" },
+        { "rival": "Got a scholarship abroad, fully funded", "you": "You are {age} and you're still deciding which country to even Google" },
+        { "rival": "Co-authored a paper with a professor", "you": "You are {age} and you co-wrote a group project nobody read" },
+        { "rival": "Speaks at his college's orientation now, as an alumnus success story", "you": "You are {age} and you still get lost finding your own classroom" },
+        { "rival": "Started a small business that's already profitable", "you": "You are {age} and your 'small business' idea is still a group chat" }
       ],
       "25to32": [
         { "rival": "By {age}, had a flat, a car, and two promotions", "you": "You have a Swiggy Gold membership and a plant you're pretty sure is dying" },
@@ -41,7 +65,15 @@
         { "rival": "Runs marathons and a side business", "you": "You are {age} and ran out of breath climbing one flight of stairs" },
         { "rival": "Bought his parents a car, cash, no EMI", "you": "You are {age} and you just started an EMI for a phone" },
         { "rival": "Speaks at conferences now, gets flown around", "you": "You are {age} and your last work trip was to the office pantry" },
-        { "rival": "Has a financial advisor and a five-year plan", "you": "You are {age} and your five-year plan is 'figure out the next six months'" }
+        { "rival": "Has a financial advisor and a five-year plan", "you": "You are {age} and your five-year plan is 'figure out the next six months'" },
+        { "rival": "Already has a passport full of stamps, work trips mostly", "you": "You are {age} and your passport's only stamp is from a college trip" },
+        { "rival": "Negotiated a raise without even asking twice", "you": "You are {age} and you've never once asked for a raise" },
+        { "rival": "Owns actual stocks, not just a Zerodha account he forgot about", "you": "You are {age} and your Zerodha app has one share, bought by accident" },
+        { "rival": "Has health insurance AND a will, already", "you": "You are {age} and you don't even have a savings goal, let alone a will" },
+        { "rival": "Mentors juniors now, gets thanked in their wedding speeches", "you": "You are {age} and you still ask your junior for help with Excel" },
+        { "rival": "Took a sabbatical to 'find himself', found a better job instead", "you": "You are {age} and your last day off was spent doing laundry" },
+        { "rival": "Has a home gym AND uses it", "you": "You are {age} and your gym membership is a museum exhibit" },
+        { "rival": "Bought his parents a real vacation, not just tickets", "you": "You are {age} and you sent your parents a coupon code" }
       ],
       "33plus": [
         { "rival": "Was settled with kids in school by {age}", "you": "Your mother still asks 'beta shaadi kab karoge' every Diwali" },
@@ -51,7 +83,15 @@
         { "rival": "Retired his father from work entirely", "you": "You are {age} and you still ask your father for 'a little help this month'" },
         { "rival": "On the board of a company he doesn't even run", "you": "You are {age} and you're still 'cc'd' on most important emails" },
         { "rival": "His kids already speak two languages fluently", "you": "You are {age} and you're still fluent in only excuses" },
-        { "rival": "Has a succession plan for a business he built from scratch", "you": "You are {age} and you still haven't updated your LinkedIn headline" }
+        { "rival": "Has a succession plan for a business he built from scratch", "you": "You are {age} and you still haven't updated your LinkedIn headline" },
+        { "rival": "Has a financial planner who calls him for advice", "you": "You are {age} and you still Google 'what is a mutual fund'" },
+        { "rival": "Was on a magazine's '30 under 30' — a few years late but still", "you": "You are {age} and your biggest feature was a school newsletter" },
+        { "rival": "Owns property in two cities", "you": "You are {age} and you own a very nice houseplant" },
+        { "rival": "His old professors introduce him as 'our star student' at reunions", "you": "You are {age} and you skip reunions to avoid the comparisons" },
+        { "rival": "Has a driver now, not because he can't drive, because why would he", "you": "You are {age} and you still parallel park like it's an exam" },
+        { "rival": "Started a scholarship fund in his own name", "you": "You are {age} and you started a group chat that died in a week" },
+        { "rival": "Gets invited to give commencement speeches", "you": "You are {age} and you still haven't RSVP'd to your own college reunion" },
+        { "rival": "His LinkedIn headline just says his name. That's the flex.", "you": "You are {age} and your LinkedIn headline is a paragraph, still unconvincing" }
       ]
     },
     "beti": {
@@ -63,7 +103,15 @@
         { "rival": "Published a research paper at 23", "you": "You are {age} and your last WhatsApp status was a meme" },
         { "rival": "Interned at three companies before graduating", "you": "You are {age} and your resume has one bullet point, in Comic Sans" },
         { "rival": "Won a national-level hackathon in her second year", "you": "You are {age} and you once won a free samosa in a raffle" },
-        { "rival": "Already has 50,000 followers teaching people how to study", "you": "You are {age} and you still haven't finished that one online course" }
+        { "rival": "Already has 50,000 followers teaching people how to study", "you": "You are {age} and you still haven't finished that one online course" },
+        { "rival": "Landed a remote job for a US company, still in college", "you": "You are {age} and 'remote work' means working from your bed at noon" },
+        { "rival": "Started angel investing with her own money", "you": "You are {age} and you invested in a phone case with a discount code" },
+        { "rival": "Has a LinkedIn 'Open to Work' banner nobody's ever seen — she's never needed one", "you": "You are {age} and your 'Open to Work' banner has been up since March" },
+        { "rival": "Runs a YouTube channel with actual sponsors", "you": "You are {age} and your last video got 4 views, 2 from your mother" },
+        { "rival": "Got a scholarship abroad, fully funded", "you": "You are {age} and you're still deciding which country to even Google" },
+        { "rival": "Co-authored a paper with a professor", "you": "You are {age} and you co-wrote a group project nobody read" },
+        { "rival": "Speaks at her college's orientation now, as an alumna success story", "you": "You are {age} and you still get lost finding your own classroom" },
+        { "rival": "Started a small business that's already profitable", "you": "You are {age} and your 'small business' idea is still a group chat" }
       ],
       "25to32": [
         { "rival": "By {age}, had a flat, a car, and two promotions", "you": "You have a Swiggy Gold membership and a plant you're pretty sure is dying" },
@@ -73,7 +121,15 @@
         { "rival": "Runs marathons and a side business", "you": "You are {age} and ran out of breath climbing one flight of stairs" },
         { "rival": "Bought her parents a car, cash, no EMI", "you": "You are {age} and you just started an EMI for a phone" },
         { "rival": "Speaks at conferences now, gets flown around", "you": "You are {age} and your last work trip was to the office pantry" },
-        { "rival": "Has a financial advisor and a five-year plan", "you": "You are {age} and your five-year plan is 'figure out the next six months'" }
+        { "rival": "Has a financial advisor and a five-year plan", "you": "You are {age} and your five-year plan is 'figure out the next six months'" },
+        { "rival": "Already has a passport full of stamps, work trips mostly", "you": "You are {age} and your passport's only stamp is from a college trip" },
+        { "rival": "Negotiated a raise without even asking twice", "you": "You are {age} and you've never once asked for a raise" },
+        { "rival": "Owns actual stocks, not just a Zerodha account she forgot about", "you": "You are {age} and your Zerodha app has one share, bought by accident" },
+        { "rival": "Has health insurance AND a will, already", "you": "You are {age} and you don't even have a savings goal, let alone a will" },
+        { "rival": "Mentors juniors now, gets thanked in their wedding speeches", "you": "You are {age} and you still ask your junior for help with Excel" },
+        { "rival": "Took a sabbatical to 'find herself', found a better job instead", "you": "You are {age} and your last day off was spent doing laundry" },
+        { "rival": "Has a home gym AND uses it", "you": "You are {age} and your gym membership is a museum exhibit" },
+        { "rival": "Bought her parents a real vacation, not just tickets", "you": "You are {age} and you sent your parents a coupon code" }
       ],
       "33plus": [
         { "rival": "Was settled with kids in school by {age}", "you": "Your mother still asks 'beta shaadi kab karoge' every Diwali" },
@@ -83,7 +139,15 @@
         { "rival": "Retired her father from work entirely", "you": "You are {age} and you still ask your father for 'a little help this month'" },
         { "rival": "On the board of a company she doesn't even run", "you": "You are {age} and you're still 'cc'd' on most important emails" },
         { "rival": "Her kids already speak two languages fluently", "you": "You are {age} and you're still fluent in only excuses" },
-        { "rival": "Has a succession plan for a business she built from scratch", "you": "You are {age} and you still haven't updated your LinkedIn headline" }
+        { "rival": "Has a succession plan for a business she built from scratch", "you": "You are {age} and you still haven't updated your LinkedIn headline" },
+        { "rival": "Has a financial planner who calls her for advice", "you": "You are {age} and you still Google 'what is a mutual fund'" },
+        { "rival": "Was on a magazine's '30 under 30' — a few years late but still", "you": "You are {age} and your biggest feature was a school newsletter" },
+        { "rival": "Owns property in two cities", "you": "You are {age} and you own a very nice houseplant" },
+        { "rival": "Her old professors introduce her as 'our star student' at reunions", "you": "You are {age} and you skip reunions to avoid the comparisons" },
+        { "rival": "Has a driver now, not because she can't drive, because why would she", "you": "You are {age} and you still parallel park like it's an exam" },
+        { "rival": "Started a scholarship fund in her own name", "you": "You are {age} and you started a group chat that died in a week" },
+        { "rival": "Gets invited to give commencement speeches", "you": "You are {age} and you still haven't RSVP'd to your own college reunion" },
+        { "rival": "Her LinkedIn headline just says her name. That's the flex.", "you": "You are {age} and your LinkedIn headline is a paragraph, still unconvincing" }
       ]
     }
   },
@@ -97,7 +161,15 @@
         { "rival": "Honeymooned in Switzerland", "you": "your last trip was a solo Swiggy order at 2am" },
         { "rival": "Has a spreadsheet of shortlisted matches, ranked", "you": "you have a spreadsheet, but it's for fantasy cricket" },
         { "rival": "Aunties fight over who introduces him first", "you": "aunties have started avoiding the topic around you, out of mercy" },
-        { "rival": "Already knows his wedding venue, guest list, and caterer", "you": "you still haven't decided what to order for dinner tonight" }
+        { "rival": "Already knows his wedding venue, guest list, and caterer", "you": "you still haven't decided what to order for dinner tonight" },
+        { "rival": "His biodata has a waitlist", "you": "your biodata is a Google Doc nobody's opened" },
+        { "rival": "Turned down three proposals, being 'selective'", "you": "you haven't been offered a single one, being 'realistic'" },
+        { "rival": "His mother screens candidates like it's a job interview, and there are applicants", "you": "your mother has stopped mentioning it, out of exhaustion" },
+        { "rival": "Has 'requirements' for a match — a whole PowerPoint, apparently", "you": "your only requirement is 'someone who replies on time'" },
+        { "rival": "Gets set up on dates by relatives who actually follow through", "you": "your relatives promise to 'introduce someone' and then never do" },
+        { "rival": "Already knows his type, his budget, and his timeline", "you": "you don't even know your own timeline" },
+        { "rival": "Aunties call him 'still available' like it's a limited edition", "you": "aunties call you 'still figuring it out', kindly" },
+        { "rival": "Has three back-up options if the first match falls through", "you": "you have zero options and a very active meme folder" }
       ],
       "relationship": [
         { "rival": "Engaged, wedding card already printed", "you": "still hasn't told your parents you're 'seeing someone'" },
@@ -107,7 +179,15 @@
         { "rival": "In-laws already call him 'beta'", "you": "your parents still call your partner 'that friend'" },
         { "rival": "Met the family over a formal dinner, everyone approved instantly", "you": "you're still deciding which filter makes your profile picture 'parent-safe'" },
         { "rival": "Already has a shared savings account with his partner", "you": "you still split every bill down to the last rupee, 'on principle'" },
-        { "rival": "In-laws-to-be already send him festival sweets", "you": "your parents still think you're 'just friends' with her" }
+        { "rival": "In-laws-to-be already send him festival sweets", "you": "your parents still think you're 'just friends' with her" },
+        { "rival": "Already has a nickname from her family", "you": "your partner's family still calls you 'the one who's always busy'" },
+        { "rival": "Posted an anniversary reel, got 500 likes and a blessing from an aunty", "you": "you're still deciding if posting counts as 'making it official'" },
+        { "rival": "Already discussed kids' names, casually, over dinner", "you": "you've discussed dinner, and that's about the extent of it" },
+        { "rival": "Her father calls him for advice now, unprompted", "you": "your partner's father still calls you 'that one'" },
+        { "rival": "Planned the next five anniversaries already, in a shared calendar", "you": "you forgot last month's, let alone the future ones" },
+        { "rival": "Meets her friends regularly, remembers all their names", "you": "you've met one friend, once, and forgot the name immediately" },
+        { "rival": "Already has a couple nickname the whole family uses", "you": "you're still introduced as 'a friend, I think'" },
+        { "rival": "Introduced her to the family group chat. Willingly.", "you": "your family still doesn't know your partner's name" }
       ],
       "married": [
         { "rival": "Married, and his wife already runs the household budget better than a CA", "you": "you still ask your mother 'where do socks go missing'" },
@@ -117,7 +197,15 @@
         { "rival": "His wife's family calls him the 'perfect son-in-law'", "you": "you're still 'the friend who's always busy'" },
         { "rival": "Cooks for his wife on weekends, unprompted", "you": "you still ask your mother how long to boil an egg" },
         { "rival": "Planned a surprise anniversary trip, flawlessly", "you": "you forgot your own anniversary was this month" },
-        { "rival": "His wife brags about him to relatives, unprompted", "you": "your relatives ask your mother if you're 'doing okay'" }
+        { "rival": "His wife brags about him to relatives, unprompted", "you": "your relatives ask your mother if you're 'doing okay'" },
+        { "rival": "His wife planned their whole home, tastefully", "you": "you still haven't decided on curtains, hypothetically" },
+        { "rival": "Hosts dinner parties, everyone actually shows up", "you": "your idea of hosting is forwarding a Zomato link" },
+        { "rival": "His in-laws visit and nobody dreads it", "you": "you don't have in-laws yet and already feel the pressure" },
+        { "rival": "Split chores fairly, apparently, and it works", "you": "you still can't split a group bill without an argument" },
+        { "rival": "Wrote actual vows, made his mother cry", "you": "your best writing is a well-worded group chat apology" },
+        { "rival": "Already has a 'couple's savings goal', on track", "you": "you have a 'couple's savings goal' with a couple that doesn't exist" },
+        { "rival": "His wife's parents call him just to chat, unprompted", "you": "your parents call to ask when they'll get in-laws to call" },
+        { "rival": "Celebrated their first anniversary with a trip, not a text", "you": "your idea of celebrating anything is ordering dessert" }
       ],
       "parentsAsking": [
         { "rival": "Parents don't even need to ask — he's already engaged", "you": "you get 'beta shaadi kab karoge' at every single family function" },
@@ -127,7 +215,15 @@
         { "rival": "Even the neighborhood aunties have moved on to gossip about someone else", "you": "you're still the main character of every aunty conversation" },
         { "rival": "His mother has already picked the wedding date and the caterer", "you": "your mother has picked a date too — for 'a serious talk'" },
         { "rival": "Family friends now RSVP to a wedding that hasn't been announced yet", "you": "family friends still ask 'is there someone?' and mean it as a threat" },
-        { "rival": "His father has stopped bringing it up — there's nothing left to bring up", "you": "your father brings it up between the soup and the main course, every time" }
+        { "rival": "His father has stopped bringing it up — there's nothing left to bring up", "you": "your father brings it up between the soup and the main course, every time" },
+        { "rival": "His mother has already bought outfits for the wedding, no date needed", "you": "your mother has bought outfits for a wedding that isn't yours, hopeful" },
+        { "rival": "Relatives now just ask 'when's the reception', past tense energy", "you": "relatives still ask 'so what's the update', every single time" },
+        { "rival": "His parents stopped forwarding biodatas — job's done", "you": "your parents forward three biodatas a week, unprompted" },
+        { "rival": "Got asked to 'settle down' exactly zero times this year", "you": "you got asked to 'settle down' at every function this year, twice at one" },
+        { "rival": "His father's only worry now is the guest list", "you": "your father's only worry is you, specifically, constantly" },
+        { "rival": "Neighbourhood aunty has already picked out her outfit for his wedding", "you": "neighbourhood aunty has already picked out questions for your next visit" },
+        { "rival": "His mother's prayers apparently 'worked' — that's the family line now", "you": "your mother's prayers are ongoing, with reinforcements" },
+        { "rival": "Cousins ask him for relationship advice now", "you": "cousins ask you 'when's your turn' at their own weddings" }
       ]
     },
     "beti": {
@@ -139,7 +235,15 @@
         { "rival": "Honeymooned in Switzerland", "you": "your last trip was a solo Swiggy order at 2am" },
         { "rival": "Has a spreadsheet of shortlisted matches, ranked", "you": "you have a spreadsheet, but it's for fantasy cricket" },
         { "rival": "Aunties fight over who introduces her first", "you": "aunties have started avoiding the topic around you, out of mercy" },
-        { "rival": "Already knows her wedding venue, guest list, and caterer", "you": "you still haven't decided what to order for dinner tonight" }
+        { "rival": "Already knows her wedding venue, guest list, and caterer", "you": "you still haven't decided what to order for dinner tonight" },
+        { "rival": "Her biodata has a waitlist", "you": "your biodata is a Google Doc nobody's opened" },
+        { "rival": "Turned down three proposals, being 'selective'", "you": "you haven't been offered a single one, being 'realistic'" },
+        { "rival": "Her mother screens candidates like it's a job interview, and there are applicants", "you": "your mother has stopped mentioning it, out of exhaustion" },
+        { "rival": "Has 'requirements' for a match — a whole PowerPoint, apparently", "you": "your only requirement is 'someone who replies on time'" },
+        { "rival": "Gets set up on dates by relatives who actually follow through", "you": "your relatives promise to 'introduce someone' and then never do" },
+        { "rival": "Already knows her type, her budget, and her timeline", "you": "you don't even know your own timeline" },
+        { "rival": "Aunties call her 'still available' like it's a limited edition", "you": "aunties call you 'still figuring it out', kindly" },
+        { "rival": "Has three back-up options if the first match falls through", "you": "you have zero options and a very active meme folder" }
       ],
       "relationship": [
         { "rival": "Engaged, wedding card already printed", "you": "still hasn't told your parents you're 'seeing someone'" },
@@ -149,7 +253,15 @@
         { "rival": "In-laws already call her 'beti'", "you": "your parents still call your partner 'that friend'" },
         { "rival": "Met the family over a formal dinner, everyone approved instantly", "you": "you're still deciding which filter makes your profile picture 'parent-safe'" },
         { "rival": "Already has a shared savings account with her partner", "you": "you still split every bill down to the last rupee, 'on principle'" },
-        { "rival": "In-laws-to-be already send her festival sweets", "you": "your parents still think you're 'just friends' with him" }
+        { "rival": "In-laws-to-be already send her festival sweets", "you": "your parents still think you're 'just friends' with him" },
+        { "rival": "Already has a nickname from his family", "you": "your partner's family still calls you 'the one who's always busy'" },
+        { "rival": "Posted an anniversary reel, got 500 likes and a blessing from an aunty", "you": "you're still deciding if posting counts as 'making it official'" },
+        { "rival": "Already discussed kids' names, casually, over dinner", "you": "you've discussed dinner, and that's about the extent of it" },
+        { "rival": "His mother calls her for advice now, unprompted", "you": "your partner's mother still calls you 'that one'" },
+        { "rival": "Planned the next five anniversaries already, in a shared calendar", "you": "you forgot last month's, let alone the future ones" },
+        { "rival": "Meets his friends regularly, remembers all their names", "you": "you've met one friend, once, and forgot the name immediately" },
+        { "rival": "Already has a couple nickname the whole family uses", "you": "you're still introduced as 'a friend, I think'" },
+        { "rival": "Introduced him to the family group chat. Willingly.", "you": "your family still doesn't know your partner's name" }
       ],
       "married": [
         { "rival": "Married, and her husband already trusts her with the household budget", "you": "you still ask your mother 'where do socks go missing'" },
@@ -159,7 +271,15 @@
         { "rival": "Her husband's family calls her the 'perfect daughter-in-law'", "you": "you're still 'the friend who's always busy'" },
         { "rival": "Cooks for her husband on weekends, unprompted", "you": "you still ask your mother how long to boil an egg" },
         { "rival": "Planned a surprise anniversary trip, flawlessly", "you": "you forgot your own anniversary was this month" },
-        { "rival": "Her husband brags about her to relatives, unprompted", "you": "your relatives ask your mother if you're 'doing okay'" }
+        { "rival": "Her husband brags about her to relatives, unprompted", "you": "your relatives ask your mother if you're 'doing okay'" },
+        { "rival": "Her husband planned their whole home, tastefully", "you": "you still haven't decided on curtains, hypothetically" },
+        { "rival": "Hosts dinner parties, everyone actually shows up", "you": "your idea of hosting is forwarding a Zomato link" },
+        { "rival": "Her in-laws visit and nobody dreads it", "you": "you don't have in-laws yet and already feel the pressure" },
+        { "rival": "Split chores fairly, apparently, and it works", "you": "you still can't split a group bill without an argument" },
+        { "rival": "Wrote actual vows, made her mother cry", "you": "your best writing is a well-worded group chat apology" },
+        { "rival": "Already has a 'couple's savings goal', on track", "you": "you have a 'couple's savings goal' with a couple that doesn't exist" },
+        { "rival": "Her husband's parents call her just to chat, unprompted", "you": "your parents call to ask when they'll get in-laws to call" },
+        { "rival": "Celebrated their first anniversary with a trip, not a text", "you": "your idea of celebrating anything is ordering dessert" }
       ],
       "parentsAsking": [
         { "rival": "Parents don't even need to ask — she's already engaged", "you": "you get 'beta shaadi kab karoge' at every single family function" },
@@ -169,7 +289,15 @@
         { "rival": "Even the neighborhood aunties have moved on to gossip about someone else", "you": "you're still the main character of every aunty conversation" },
         { "rival": "Her mother has already picked the wedding date and the caterer", "you": "your mother has picked a date too — for 'a serious talk'" },
         { "rival": "Family friends now RSVP to a wedding that hasn't been announced yet", "you": "family friends still ask 'is there someone?' and mean it as a threat" },
-        { "rival": "Her father has stopped bringing it up — there's nothing left to bring up", "you": "your father brings it up between the soup and the main course, every time" }
+        { "rival": "Her father has stopped bringing it up — there's nothing left to bring up", "you": "your father brings it up between the soup and the main course, every time" },
+        { "rival": "Her mother has already bought outfits for the wedding, no date needed", "you": "your mother has bought outfits for a wedding that isn't yours, hopeful" },
+        { "rival": "Relatives now just ask 'when's the reception', past tense energy", "you": "relatives still ask 'so what's the update', every single time" },
+        { "rival": "Her parents stopped forwarding biodatas — job's done", "you": "your parents forward three biodatas a week, unprompted" },
+        { "rival": "Got asked to 'settle down' exactly zero times this year", "you": "you got asked to 'settle down' at every function this year, twice at one" },
+        { "rival": "Her father's only worry now is the guest list", "you": "your father's only worry is you, specifically, constantly" },
+        { "rival": "Neighbourhood aunty has already picked out her outfit for her wedding", "you": "neighbourhood aunty has already picked out questions for your next visit" },
+        { "rival": "Her mother's prayers apparently 'worked' — that's the family line now", "you": "your mother's prayers are ongoing, with reinforcements" },
+        { "rival": "Cousins ask her for relationship advice now", "you": "cousins ask you 'when's your turn' at their own weddings" }
       ]
     }
   },
@@ -181,7 +309,15 @@
     "That's nice — {rival}'s LinkedIn post about it got 10,000 likes.",
     "{rival}'s achievement in this category cannot legally be printed on a report card.",
     "Impressive. {rival} already has three of those.",
-    "{rival} did that, and got a certificate. Framed. In the hall."
+    "{rival} did that, and got a certificate. Framed. In the hall.",
+    "Adorable. {rival} did that before breakfast.",
+    "{rival} would call that a warm-up.",
+    "Sweet. {rival}'s version came with a promotion attached.",
+    "{rival} achieved that quietly, then got asked to do it again, better.",
+    "Noted. {rival}'s family already has a plaque for that one.",
+    "{rival} did that too, and then went for a run afterward.",
+    "That's the spirit! {rival} had that spirit, and a trophy, by Tuesday.",
+    "Wholesome. {rival}'s achievements come with a LinkedIn post AND a raise."
   ],
   "closingRemarks": [
     "{addr}, your mother says this with love. Mostly.",
@@ -193,7 +329,15 @@
     "{addr}, {rival} didn't even ask to be compared to you. Just built different.",
     "Final marks: incomplete. Try again next Diwali, {addr}.",
     "{addr}, this card has been forwarded to your WhatsApp family group. Just kidding. Unless?",
-    "Remember {addr}: {rival} also gets compared to someone else's beta. It never ends."
+    "Remember {addr}: {rival} also gets compared to someone else's beta. It never ends.",
+    "{addr}, this comparison is brought to you by Sharma Ji, unpaid and unbothered.",
+    "Somewhere, {rival} is reading this and nodding. {addr}, don't let it get to you.",
+    "{addr}, take a breath. Even {rival} had an off week once. Probably.",
+    "This has been a Sharma Ji Production. {addr}, ratings pending.",
+    "{addr}, {rival}'s report card is framed. Yours is a screenshot. Both count.",
+    "Consider this feedback, {addr}, not a verdict. Mostly feedback.",
+    "{addr}, somewhere your mother is smiling. Slightly. That's a win.",
+    "End of report, {addr}. {rival} says hi. Kidding, {rival} doesn't know you exist."
   ],
   "wildcard": [
     { "rival": "Basically perfect, as always", "you": "still figuring things out — no shame in that" },
@@ -203,7 +347,15 @@
     { "rival": "Somehow always one step ahead", "you": "taking your own steps, at your own pace, {addr}" },
     { "rival": "Living a highlight reel, apparently", "you": "living the actual, unedited version, {addr}" },
     { "rival": "Setting a bar nobody asked for", "you": "not competing in that event, {addr}" },
-    { "rival": "Somehow winning at everything, allegedly", "you": "still in the game, which counts for something, {addr}" }
+    { "rival": "Somehow winning at everything, allegedly", "you": "still in the game, which counts for something, {addr}" },
+    { "rival": "Somehow already three steps ahead of the plan", "you": "still writing the plan, {addr}" },
+    { "rival": "Making it look effortless, annoyingly", "you": "putting in the actual effort, {addr}" },
+    { "rival": "Collecting wins like it's a hobby", "you": "collecting lessons instead, {addr}" },
+    { "rival": "Never seems to have an off day", "you": "allowed to have off days, {addr}" },
+    { "rival": "Turning every setback into a highlight reel", "you": "turning every setback into Tuesday, {addr}" },
+    { "rival": "Somehow the family's go-to example for everything", "you": "the family's go-to for a good laugh, {addr}" },
+    { "rival": "Booked and busy, always", "you": "figuring it out, at your own pace, {addr}" },
+    { "rival": "The benchmark nobody consented to", "you": "not applying for that role, {addr}" }
   ],
   "stickyWarning": [
     "Beta, sach sunne ke liye taiyaar ho? 😬",
@@ -213,7 +365,15 @@
     "Beti, ready ho? Sharma Ji is already judging. 😬",
     "No refunds on feelings hurt during this process. 😅",
     "Last chance to close the tab. Just saying. 😬",
-    "Brace yourself — Sharma Ji has heard worse, but not much worse. 😅"
+    "Brace yourself — Sharma Ji has heard worse, but not much worse. 😅",
+    "Proceed only if your ego can take a Diwali-level roasting. 😬",
+    "Sharma Ji has no filter and even less mercy. 😅",
+    "This isn't therapy. This is a family function, digitally. 😬",
+    "Side effects may include a sudden urge to call your mother. 😅",
+    "Reader discretion advised. So is emotional discretion. 😬",
+    "Not responsible for feelings hurt or truths revealed. 😅",
+    "Sharma Ji's opinions are strong. Your coping mechanisms should be stronger. 😬",
+    "You've been warned. Aunties have been consulted. 😅"
   ],
   "stickyMarathon": [
     "Sharma Ji ka beta already ran a marathon at your age 😢",
@@ -223,7 +383,15 @@
     "Sharma Ji ka beta cleared a national exam on the first try at your age 😢",
     "Sharma Ji ka beta was managing a whole team at your age 😢",
     "Sharma Ji ka beta had his own car and no loan at your age 😢",
-    "Sharma Ji ka beta sent his parents abroad at your age 😢"
+    "Sharma Ji ka beta sent his parents abroad at your age 😢",
+    "Sharma Ji ka beta had a five-year plan finished in three at your age 😢",
+    "Sharma Ji ka beta owned property before renting even crossed his mind, at your age 😢",
+    "Sharma Ji ka beta got promoted twice before your first performance review, at your age 😢",
+    "Sharma Ji ka beta was already someone's mentor at your age 😢",
+    "Sharma Ji ka beta had savings AND a side hustle at your age 😢",
+    "Sharma Ji ka beta finished a triathlon at your age, for fun 😢",
+    "Sharma Ji ka beta had his biodata finalized before you finished college, at your age 😢",
+    "Sharma Ji ka beta was already someone's reference point at your age 😢"
   ],
   "stickyFactsNotFeelings": [
     "Yaad rakhna, yahan feelings nahin, facts dikhenge! 😎",
@@ -233,6 +401,14 @@
     "Fair warning: this comparison plays no favorites. 😎",
     "Purely for laughs. Your mother, however, is not joking. 😎",
     "Objectively unfair. Subjectively hilarious. 😎",
-    "Consider this your annual performance review, unofficial edition. 😎"
+    "Consider this your annual performance review, unofficial edition. 😎",
+    "Feelings are optional here. Facts are mandatory. 😎",
+    "This report card doesn't do participation certificates. 😎",
+    "Purely comparative. Purely unnecessary. Purely funny. 😎",
+    "No therapist was harmed in the making of this roast. 😎",
+    "Brutally honest, family-function-certified. 😎",
+    "This is what aunties would say, if aunties had an API. 😎",
+    "Facts only. Your feelings can sit this one out. 😎",
+    "Sharma Ji doesn't do 'it's okay'. Sharma Ji does 'facts'. 😎"
   ]
 }
