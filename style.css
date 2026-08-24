@@ -104,12 +104,11 @@ body {
 }
 
 .desktop-flank {
-  display: none;
+  display: contents;
 }
 
 .flank-col {
-  flex: 0 0 200px;
-  display: flex;
+  display: none;
   flex-direction: column;
   align-items: center;
   padding-top: 26px;
@@ -173,6 +172,15 @@ body {
     gap: 28px;
     width: 100%;
   }
+
+  .flank-col {
+    display: flex;
+    flex: 0 0 200px;
+  }
+
+  .desktop-flank #result-row {
+    flex: 0 1 480px;
+  }
 }
 
 .mascot-row {
@@ -233,6 +241,13 @@ body {
   .has-result .result-panel {
     flex: 1 1 480px;
   }
+}
+
+body:has(#result-row.has-result) .mascot-solo,
+body:has(#result-row.has-result) .flank-col,
+body:has(#result-row.has-result) #stickies-pre,
+body:has(#result-row.has-result) #sticky-trailing {
+  display: none;
 }
 
 .edit-link {

@@ -24,9 +24,90 @@
     <p class="poster-tagline">Every Indian parent's favorite comparison, now <b>automated</b>.</p>
   </div>
 
+  <div class="stickies-mobile" id="stickies-pre"></div>
+
+  <p class="consulting hidden" id="consulting" aria-live="polite">Consulting Sharma ji&hellip;</p>
+
   <div class="desktop-flank">
     <div class="flank-col">
       <img class="mascot mascot-uncle" src="assets/mascot-uncle.png" alt="" />
+    </div>
+    <div class="result-row" id="result-row">
+      <div class="form-panel" id="form-panel">
+        <form id="roast-form" class="card">
+          <h3>Tell Sharma Ji about yourself 😎</h3>
+          <div class="form-grid">
+            <fieldset class="field">
+              <legend class="field-label">Gender</legend>
+              <div class="gender-toggle">
+                <label>
+                  <input type="radio" name="gender" value="beta" checked />
+                  <span class="toggle-btn">Beta (son)</span>
+                </label>
+                <label>
+                  <input type="radio" name="gender" value="beti" />
+                  <span class="toggle-btn">Beti (daughter)</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label class="field-label" for="job">Your field / job</label>
+              <input type="text" id="job" name="job" />
+            </div>
+
+            <div class="field field-full">
+              <label class="field-label" for="name">Name (optional)</label>
+              <input type="text" id="name" name="name" maxlength="20" />
+            </div>
+
+            <fieldset class="field field-full">
+              <legend class="field-label">Marital status</legend>
+              <div class="marital-grid">
+                <label>
+                  <input type="radio" name="maritalStatus" value="single" checked />
+                  <span class="tile">Single</span>
+                </label>
+                <label>
+                  <input type="radio" name="maritalStatus" value="relationship" />
+                  <span class="tile">In a relationship</span>
+                </label>
+                <label>
+                  <input type="radio" name="maritalStatus" value="married" />
+                  <span class="tile">Married</span>
+                </label>
+                <label>
+                  <input type="radio" name="maritalStatus" value="parentsAsking" />
+                  <span class="tile">Parents are already asking</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="field field-full">
+              <label class="field-label" for="age">Age</label>
+              <div class="age-row">
+                <input type="range" id="age" name="age" min="15" max="75" value="25" />
+                <output class="age-value" id="age-value" for="age">25</output>
+              </div>
+            </div>
+
+            <div class="field field-full">
+              <label class="field-label" for="achievement">Your one achievement (optional)</label>
+              <input type="text" id="achievement" name="achievement" maxlength="60" />
+              <div class="char-count" id="achievement-count" aria-live="polite">60 characters left</div>
+            </div>
+          </div>
+          <button type="submit" id="submit-btn" class="submit-btn">Roast me 🔥</button>
+          <p class="form-warning">Warning: Sharma Ji is brutally honest!</p>
+        </form>
+      </div>
+      <div class="result-panel">
+        <div class="mascot-row" id="result-mascots">
+          <img class="mascot mascot-uncle" src="assets/mascot-uncle.png" alt="" />
+          <img class="mascot mascot-topper" src="assets/mascot-topper.png" alt="" />
+        </div>
+        <div id="result" aria-live="polite"></div>
+      </div>
     </div>
     <div class="flank-col">
       <img class="mascot mascot-topper" src="assets/mascot-topper.png" alt="" />
@@ -39,88 +120,6 @@
           <li>Sab kuch perfect</li>
         </ul>
       </div>
-    </div>
-  </div>
-
-  <div class="stickies-mobile" id="stickies-pre"></div>
-
-  <p class="consulting hidden" id="consulting" aria-live="polite">Consulting Sharma ji&hellip;</p>
-
-  <div class="result-row" id="result-row">
-    <div class="form-panel" id="form-panel">
-      <form id="roast-form" class="card">
-        <h3>Tell Sharma Ji about yourself 😎</h3>
-        <div class="form-grid">
-          <fieldset class="field">
-            <legend class="field-label">Gender</legend>
-            <div class="gender-toggle">
-              <label>
-                <input type="radio" name="gender" value="beta" checked />
-                <span class="toggle-btn">Beta (son)</span>
-              </label>
-              <label>
-                <input type="radio" name="gender" value="beti" />
-                <span class="toggle-btn">Beti (daughter)</span>
-              </label>
-            </div>
-          </fieldset>
-
-          <div class="field">
-            <label class="field-label" for="job">Your field / job</label>
-            <input type="text" id="job" name="job" />
-          </div>
-
-          <div class="field field-full">
-            <label class="field-label" for="name">Name (optional)</label>
-            <input type="text" id="name" name="name" maxlength="20" />
-          </div>
-
-          <fieldset class="field field-full">
-            <legend class="field-label">Marital status</legend>
-            <div class="marital-grid">
-              <label>
-                <input type="radio" name="maritalStatus" value="single" checked />
-                <span class="tile">Single</span>
-              </label>
-              <label>
-                <input type="radio" name="maritalStatus" value="relationship" />
-                <span class="tile">In a relationship</span>
-              </label>
-              <label>
-                <input type="radio" name="maritalStatus" value="married" />
-                <span class="tile">Married</span>
-              </label>
-              <label>
-                <input type="radio" name="maritalStatus" value="parentsAsking" />
-                <span class="tile">Parents are already asking</span>
-              </label>
-            </div>
-          </fieldset>
-
-          <div class="field field-full">
-            <label class="field-label" for="age">Age</label>
-            <div class="age-row">
-              <input type="range" id="age" name="age" min="15" max="75" value="25" />
-              <output class="age-value" id="age-value" for="age">25</output>
-            </div>
-          </div>
-
-          <div class="field field-full">
-            <label class="field-label" for="achievement">Your one achievement (optional)</label>
-            <input type="text" id="achievement" name="achievement" maxlength="60" />
-            <div class="char-count" id="achievement-count" aria-live="polite">60 characters left</div>
-          </div>
-        </div>
-        <button type="submit" id="submit-btn" class="submit-btn">Roast me 🔥</button>
-        <p class="form-warning">Warning: Sharma Ji is brutally honest!</p>
-      </form>
-    </div>
-    <div class="result-panel">
-      <div class="mascot-row" id="result-mascots">
-        <img class="mascot mascot-uncle" src="assets/mascot-uncle.png" alt="" />
-        <img class="mascot mascot-topper" src="assets/mascot-topper.png" alt="" />
-      </div>
-      <div id="result" aria-live="polite"></div>
     </div>
   </div>
 
