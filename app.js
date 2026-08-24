@@ -1,5 +1,6 @@
 import { generateRoast, validateInput, normalizeText } from './roastEngine.js';
 import { renderCard } from './cardRenderer.js';
+import roastBank from './roastBank.json' with { type: 'json' };
 
 const REVEAL_DELAY_MS = 550;
 const ACHIEVEMENT_EXAMPLES = [
@@ -10,8 +11,6 @@ const ACHIEVEMENT_EXAMPLES = [
   'Fixed something without a YouTube tutorial?',
   'Survived a Monday?'
 ];
-
-import roastBank from './roastBank.json' with { type: 'json' };
 
 function pickRandom(pool) {
   return pool[Math.floor(Math.random() * pool.length)];

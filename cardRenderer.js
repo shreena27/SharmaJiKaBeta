@@ -83,7 +83,7 @@ function buildActions(card, onRegenerate) {
   // blank image if the captured element still has a live CSS `animation`
   // property, even one that's visually finished but not yet cleared. Shows
   // an explicit "Get ready…" label rather than relying on the 60%-opacity
-  // dim alone (.card-actions button:disabled in style.css) -- a passive
+  // dim alone (.regenerate-btn:disabled / .download-btn:disabled in style.css) -- a passive
   // dim is easy to miss under a fast/impulsive tap, and a tap that gets no
   // response at all reads as broken rather than busy.
   downloadBtn.disabled = true;
@@ -175,7 +175,9 @@ export function renderCard(container, result, onRegenerate, onEditAnswers) {
 
   const card = addEl(container, 'div', { className: 'report-card' });
   const stamp = addEl(card, 'div', { className: 'stamp', text: STAMP_TEXT });
-  const editLink = addEl(card, 'div', { className: 'edit-link', text: '← Edit answers' });
+  const editLink = addEl(card, 'button', { className: 'edit-link', text: '← Edit answers' });
+  editLink.type = 'button';
+  editLink.setAttribute('data-html2canvas-ignore', 'true');
   editLink.addEventListener('click', onEditAnswers);
   addEl(card, 'div', { className: 'stamp-emoji', text: '😂' });
   addEl(card, 'h2', { text: '📋 Report Card' });

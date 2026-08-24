@@ -256,8 +256,12 @@ body:has(#result-row.has-result) #sticky-trailing {
   gap: 4px;
   font-size: 0.8rem;
   font-weight: 600;
+  font-family: inherit;
   color: var(--ink-soft);
   margin-bottom: 10px;
+  padding: 0;
+  border: none;
+  background: none;
   cursor: pointer;
 }
 
@@ -605,7 +609,7 @@ body:has(#result-row.has-result) #sticky-trailing {
   text-align: center;
   font-family: var(--font-display);
   font-size: 1.3rem;
-  color: var(--ink-soft);
+  color: #d9cdf0;
   margin-top: 24px;
 }
 
@@ -796,16 +800,16 @@ body:has(#result-row.has-result) #sticky-trailing {
   display: block;
   width: 100%;
   margin-top: 10px;
-  padding: 4px;
   border: none;
   background: none;
   text-align: center;
   font-family: var(--font-body);
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--ink-soft);
   cursor: pointer;
   box-shadow: none !important;
+  transform: none !important;
 }
 
 .download-btn:hover {
