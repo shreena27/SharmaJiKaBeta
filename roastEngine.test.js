@@ -171,18 +171,22 @@ test('an unrecognized marital status falls back to the wildcard bank', () => {
   assert.ok(matches, 'expected a line from the wildcard bank');
 });
 
-test('every roast-bank bucket has at least 4 variants to avoid obvious repetition', () => {
+test('every roast-bank bucket has at least 8 variants to avoid obvious repetition', () => {
   for (const gender of ['beta', 'beti']) {
-    assert.ok(roastBank.career[gender].length >= 4, `career/${gender}`);
+    assert.ok(roastBank.career[gender].length >= 8, `career/${gender}`);
     for (const bracket of ['under25', '25to32', '33plus']) {
-      assert.ok(roastBank.ageAchievement[gender][bracket].length >= 4, `ageAchievement/${gender}/${bracket}`);
+      assert.ok(roastBank.ageAchievement[gender][bracket].length >= 8, `ageAchievement/${gender}/${bracket}`);
     }
     for (const status of ['single', 'relationship', 'married', 'parentsAsking']) {
-      assert.ok(roastBank.maritalStatus[gender][status].length >= 4, `maritalStatus/${gender}/${status}`);
+      assert.ok(roastBank.maritalStatus[gender][status].length >= 8, `maritalStatus/${gender}/${status}`);
     }
   }
   assert.ok(roastBank.closingRemarks.length >= 8);
-  assert.ok(roastBank.wildcard.length >= 3);
+  assert.ok(roastBank.wildcard.length >= 8);
+  assert.ok(roastBank.achievementReaction.length >= 8);
+  assert.ok(roastBank.stickyWarning.length >= 8);
+  assert.ok(roastBank.stickyMarathon.length >= 8);
+  assert.ok(roastBank.stickyFactsNotFeelings.length >= 8);
 });
 
 test('repeated calls stay within the valid pool (randomness sanity check)', () => {

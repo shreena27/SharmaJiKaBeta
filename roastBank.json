@@ -154,5 +154,35 @@
     { "rival": "Doing something impressive, probably", "you": "doing your best, {addr}" },
     { "rival": "Ahead of you in literally every way", "you": "still in the race though" },
     { "rival": "The gold standard, as usual", "you": "a work in progress" }
+  ],
+  "stickyWarning": [
+    "Beta, sach sunne ke liye taiyaar ho? 😬",
+    "Warning: results may cause a phone call to your mother. 😅",
+    "This form doesn't do 'gentle'. Fill responsibly. 😬",
+    "Deep breath. Sharma Ji doesn't do participation trophies. 😅",
+    "Beti, ready ho? Sharma Ji is already judging. 😬",
+    "No refunds on feelings hurt during this process. 😅",
+    "Last chance to close the tab. Just saying. 😬",
+    "Brace yourself — Sharma Ji has heard worse, but not much worse. 😅"
+  ],
+  "stickyMarathon": [
+    "Sharma Ji ka beta already ran a marathon at your age 😢",
+    "Sharma Ji ka beta bought a flat before he turned this age 😢",
+    "Sharma Ji ka beta had two promotions by this age 😢",
+    "Sharma Ji ka beta was already married with a kid on the way at your age 😢",
+    "Sharma Ji ka beta cleared a national exam on the first try at your age 😢",
+    "Sharma Ji ka beta was managing a whole team at your age 😢",
+    "Sharma Ji ka beta had his own car and no loan at your age 😢",
+    "Sharma Ji ka beta sent his parents abroad at your age 😢"
+  ],
+  "stickyFactsNotFeelings": [
+    "Yaad rakhna, yahan feelings nahin, facts dikhenge! 😎",
+    "This is a report card, not a therapy session. 😎",
+    "No sugarcoating here — just Sharma Ji's honest opinion. 😎",
+    "Results are 100% fictional. The sting is 100% real. 😎",
+    "Fair warning: this comparison plays no favorites. 😎",
+    "Purely for laughs. Your mother, however, is not joking. 😎",
+    "Objectively unfair. Subjectively hilarious. 😎",
+    "Consider this your annual performance review, unofficial edition. 😎"
   ]
 }
