@@ -77,6 +77,7 @@ function finish() {
 
 function editAnswers() {
   resultRowEl.classList.remove('has-result');
+  resultEl.textContent = '';
   formPanelHeadingScrollIntoView();
 }
 

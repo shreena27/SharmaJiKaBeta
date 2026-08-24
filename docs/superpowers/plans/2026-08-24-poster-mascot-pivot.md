@@ -1553,6 +1553,7 @@ Add this function near `finish()`:
 ```js
 function editAnswers() {
   resultRowEl.classList.remove('has-result');
+  resultEl.textContent = '';
   formPanelHeadingScrollIntoView();
 }
 
