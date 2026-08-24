@@ -175,6 +175,17 @@ body {
   }
 }
 
+.mascot-row {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 12px;
+}
+
+.mascot-row .mascot {
+  width: 84px;
+}
+
 /* ---------- form ---------- */
 
 form {
