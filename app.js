@@ -11,6 +11,33 @@ const ACHIEVEMENT_EXAMPLES = [
   'Survived a Monday?'
 ];
 
+import roastBank from './roastBank.json' with { type: 'json' };
+
+function pickRandom(pool) {
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function renderStickyNotes() {
+  const preEl = document.getElementById('stickies-pre');
+  const trailingEl = document.getElementById('sticky-trailing');
+
+  const warning = document.createElement('div');
+  warning.className = 'sticky rot-l';
+  warning.textContent = pickRandom(roastBank.stickyWarning);
+  preEl.appendChild(warning);
+
+  const facts = document.createElement('div');
+  facts.className = 'sticky rot-r facts-sticky';
+  facts.textContent = pickRandom(roastBank.stickyFactsNotFeelings);
+  preEl.appendChild(facts);
+
+  const marathon = document.createElement('div');
+  marathon.className = 'sticky rot-l2';
+  marathon.textContent = pickRandom(roastBank.stickyMarathon);
+  trailingEl.appendChild(marathon);
+}
+renderStickyNotes();
+
 const form = document.getElementById('roast-form');
 const submitBtn = document.getElementById('submit-btn');
 const ageInput = document.getElementById('age');
