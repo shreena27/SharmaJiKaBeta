@@ -682,32 +682,53 @@ body {
   width: 100%;
   max-width: 480px;
   margin-top: 12px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
 }
 
-.card-actions button {
-  padding: 12px;
+/* full-width, same sticker-button weight as the primary "Roast me"
+   submit button -- the two are the same action (generate a roast),
+   so they read as the same kind of thing */
+.regenerate-btn {
+  display: block;
+  width: 100%;
+  padding: 14px;
   font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-size: 1.2rem;
   border-radius: 10px;
   border: 2px solid var(--ink);
   cursor: pointer;
 }
 
-.card-actions button:disabled {
+.regenerate-btn:disabled {
   opacity: 0.6;
   cursor: default;
 }
 
+/* secondary action -- small text link under the button, not a second
+   button, so it doesn't visually compete with the primary re-roll action */
 .download-btn {
-  background: #fff;
-  color: var(--ink);
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 4px;
+  border: none;
+  background: none;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+  box-shadow: none !important;
 }
 
 .download-btn:hover {
-  background: var(--gold-dim);
+  color: var(--ink);
+  background: none;
+}
+
+.download-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
 }
 
 .error-message {
