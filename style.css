@@ -250,6 +250,16 @@ body {
     flex: 1 1 480px;
   }
 
+  /* .report-card's 24px top margin exists to clear the small mascot row
+     that sits above it inside .result-panel on mobile -- on desktop that
+     mascot row lives elsewhere now (moved above the title, see
+     .mascot-row-title above), so .result-panel has nothing left above
+     the card and the margin just pushes it 24px below #form-panel's top,
+     misaligning the two side-by-side boxes. */
+  .has-result .report-card {
+    margin-top: 0;
+  }
+
   /* At desktop, the small result mascot-row moves from beside the report
      card (mobile's position, kept as-is) to above the title instead --
      #result-mascots-title and #result-mascots are siblings of different
