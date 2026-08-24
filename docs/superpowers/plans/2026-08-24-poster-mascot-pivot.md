@@ -1913,15 +1913,19 @@ to:
 
 ```js
 function pickRandom(pool, exclude) {
-  const choice = pool[Math.floor(Math.random() * pool.length)];
-  // A pool with 8+ variants makes a second collision vanishingly
-  // unlikely, so one retry (not a full shuffle-bag) is enough. If the
-  // retry also collides, we just accept it rather than looping forever
-  // on a pathologically small pool.
-  if (exclude !== undefined && choice === exclude && pool.length > 1) {
-    return pickRandom(pool, undefined);
+  // A single retry-and-accept (re-roll once, keep whatever it lands on
+  // even if it collides again) was tried first, but a second collision
+  // is not "vanishingly unlikely" against an 8-10 entry pool -- it's a
+  // 1-in-8 to 1-in-10 chance per pick, which made the no-repeat test
+  // flakily fail on roughly 9 of 10 full-suite runs (verified: two
+  // consecutive `npm test` runs produced 49/50 then 50/50 with the
+  // retry-based version). Filtering the excluded value out before
+  // picking is no more expensive and removes the collision entirely.
+  if (exclude === undefined || pool.length <= 1) {
+    return pool[Math.floor(Math.random() * pool.length)];
   }
-  return choice;
+  const candidates = pool.filter((line) => line !== exclude);
+  return candidates[Math.floor(Math.random() * candidates.length)];
 }
 ```
 
@@ -2151,7 +2155,392 @@ Part of the poster/mascot visual pivot: docs/superpowers/specs/2026-08-24-poster
 
 ---
 
-## Final verification (after all 11 tasks)
+## Task 12: Desktop 3-column flank + result-state chrome collapse
+
+**Added post-hoc**, after the final whole-branch review (run once, prematurely, after only 10 of the plan's 11 original tasks -- the controller had mis-tracked the plan as 10 tasks total). Not part of the original 11-task scope; approved by the human partner as part of "fix everything" the review surfaced.
+
+**Files:**
+- Modify: `index.html` (move `#result-row` inside `.desktop-flank`, between the two `.flank-col`s)
+- Modify: `style.css` (`.desktop-flank`/`.flank-col` display strategy, new `:has()`-based hide rules)
+
+**Interfaces:**
+- Consumes: `#result-row.has-result` (Task 9), `.mascot-solo`/`.desktop-flank`/`.flank-col` (Task 2), `#stickies-pre`/`#sticky-trailing` (Task 5).
+- Produces: nothing new consumed by later tasks.
+
+**Why:** the final review found that the desktop pre-submit layout never actually flanked the form -- `.desktop-flank` only ever contained the two mascot columns, with the form rendered as a separate sibling below, so desktop showed mascots stacked above a full-width form rather than genuinely flanking it, unlike the approved mockup's `.desktop-flank` (mascot-col | form-card | mascot-col, a 3-column flex row). It also found that in the result state, none of the original pre-submit chrome (mobile's `.mascot-solo`, desktop's flank mascots + topper-tag, and all 3 sticky notes on both breakpoints) ever hides -- it stays on screen alongside the new result mascots and report card. This task fixes both.
+
+- [ ] **Step 1: Restructure index.html so `#result-row` is nested inside `.desktop-flank`**
+
+Move the whole `<div class="result-row" id="result-row">...</div>` block (do not retype its contents -- move it as-is) so it becomes the middle child of `.desktop-flank`, between its two `.flank-col`s. Change (structure only, `...` = existing content unchanged):
+
+```html
+<div class="mascot-solo">...</div>
+<div class="poster-title-wrap">...</div>
+<div class="desktop-flank">
+  <div class="flank-col">
+    <img class="mascot mascot-uncle" .../>
+  </div>
+  <div class="flank-col">
+    <img class="mascot mascot-topper" .../>
+    <div class="topper-tag">...</div>
+  </div>
+</div>
+<div class="stickies-mobile" id="stickies-pre"></div>
+<p class="consulting hidden" id="consulting" ...>...</p>
+<div class="result-row" id="result-row">
+  <div class="form-panel" id="form-panel">...</div>
+  <div class="result-panel">...</div>
+</div>
+<div class="sticky-trailing" id="sticky-trailing"></div>
+```
+
+to:
+
+```html
+<div class="mascot-solo">...</div>
+<div class="poster-title-wrap">...</div>
+<div class="stickies-mobile" id="stickies-pre"></div>
+<p class="consulting hidden" id="consulting" ...>...</p>
+<div class="desktop-flank">
+  <div class="flank-col">
+    <img class="mascot mascot-uncle" .../>
+  </div>
+  <div class="result-row" id="result-row">
+    <div class="form-panel" id="form-panel">...</div>
+    <div class="result-panel">...</div>
+  </div>
+  <div class="flank-col">
+    <img class="mascot mascot-topper" .../>
+    <div class="topper-tag">...</div>
+  </div>
+</div>
+<div class="sticky-trailing" id="sticky-trailing"></div>
+```
+
+Only two things moved: `#stickies-pre` now comes before `.desktop-flank` instead of after it, and `#result-row` moved from being a sibling of `.desktop-flank` to being its middle child. `#consulting`, `#sticky-trailing`, `.mascot-solo`, `.poster-title-wrap`, and both `.flank-col`s keep their exact existing content untouched.
+
+- [ ] **Step 2: Change `.desktop-flank`/`.flank-col`'s display strategy so mobile is unaffected**
+
+This is the key mechanism: `.desktop-flank` currently uses `display:none` on mobile to hide itself entirely -- but it now contains `#result-row`, which MUST stay visible on mobile. Switch `.desktop-flank` to `display:contents` on mobile instead: this makes the wrapper box disappear without hiding its children, so `#result-row` renders in its normal document position exactly as it does today, while the two `.flank-col`s (which get their own explicit `display:none` on mobile) stay invisible exactly as today.
+
+In `style.css`, change (the Task 2 rules near the top):
+
+```css
+.desktop-flank {
+  display: none;
+}
+
+.flank-col {
+  flex: 0 0 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 26px;
+}
+```
+
+to:
+
+```css
+.desktop-flank {
+  display: contents;
+}
+
+.flank-col {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 26px;
+}
+```
+
+And change the existing `@media (min-width: 900px)` block right below it (from Task 2) from:
+
+```css
+@media (min-width: 900px) {
+  .mascot-solo {
+    display: none;
+  }
+
+  .desktop-flank {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 28px;
+    width: 100%;
+  }
+}
+```
+
+to:
+
+```css
+@media (min-width: 900px) {
+  .mascot-solo {
+    display: none;
+  }
+
+  .desktop-flank {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 28px;
+    width: 100%;
+  }
+
+  .flank-col {
+    display: flex;
+    flex: 0 0 200px;
+  }
+
+  .desktop-flank #result-row {
+    flex: 0 1 480px;
+  }
+}
+```
+
+`display:contents` removes `.desktop-flank`'s own box but keeps its children's individual display rules in effect -- on mobile that means `.flank-col` (`display:none`) stays invisible and `#result-row` (its own unconditional `display:flex; flex-direction:column` from Task 9) renders normally in the page's block flow, exactly where it sits in the DOM. At >=900px, `.desktop-flank` becomes a real flex container again, `.flank-col` becomes visible, and `#result-row` becomes its centered, ~480px-wide middle flex item -- producing the mockup's mascot | form | mascot layout. The `flex: 0 1 480px` value is a starting point matching the mockup's `.center-col`; verify the actual rendered width against the mockup in Step 4 and adjust if the gap or proportions look off (the mockup's flank columns are `flex: 0 0 200px` fixed-width, so all the give should come from the center column, not the flanks).
+
+- [ ] **Step 3: Hide all pre-submit chrome when a result is showing, on both breakpoints**
+
+The final review found that submitting doesn't hide any of the original chrome (`.mascot-solo` on mobile, the flank mascots + topper-tag on desktop, and both sticky containers on both breakpoints) -- it all stays on screen next to the new result content. `.has-result` is added to `#result-row` (unchanged from Task 9); `.mascot-solo`, `.flank-col`, `#stickies-pre`, and `#sticky-trailing` are none of them ancestors OR descendants of `#result-row` -- they're all its siblings or (after Step 1) its uncle's siblings, so a `.has-result <descendant-selector>` rule can never reach them (this is the exact same class of bug Task 9 hit with `.has-result .result-row` -- don't repeat it). Reach across from a shared ancestor with `:has()` instead.
+
+Add this new rule to `style.css`, anywhere after the `.result-row`/`.has-result` block from Task 9 (it applies unconditionally, not inside a media query, since it must hide `.mascot-solo` on mobile AND `.flank-col` on desktop):
+
+```css
+body:has(#result-row.has-result) .mascot-solo,
+body:has(#result-row.has-result) .flank-col,
+body:has(#result-row.has-result) #stickies-pre,
+body:has(#result-row.has-result) #sticky-trailing {
+  display: none;
+}
+```
+
+This is deliberately unconditional (not `@media (min-width: 900px)`-scoped): `.flank-col`'s own base rule already sets `display:none` on mobile regardless, so this rule is a harmless no-op there; on mobile it's the `.mascot-solo` and sticky-container lines that do the real work, and on desktop it's the `.flank-col` and sticky-container lines.
+
+- [ ] **Step 4: Verify in Chrome at all four combinations**
+
+`resize_window` does not change the actual rendered viewport in this environment (confirmed in Task 9's own verification history) -- use a same-origin iframe with an explicit `style="width:...px;height:...px;"` to force a genuine viewport, exactly as Task 9's fix rounds did. Check all four states, taking a screenshot of each:
+
+- Mobile (~390px) pre-submit: identical to today -- uncle mascot above the title, warning sticky row, form. (This state is not supposed to change at all -- if it looks different from before this task, something broke.)
+- Mobile (~390px) post-submit: uncle mascot (`.mascot-solo`) and both sticky containers are now gone; only the existing small result mascot-row + report card show, exactly as today's already-correct mobile swap behavior, just without the leftover clutter around it.
+- Desktop (~900px+) pre-submit: mascots genuinely flank the form now -- uncle on the left, form card in the middle (~480px), topper + topper-tag on the right, matching the mockup's `.desktop-flank` composition (`app-mockup-v2-poster.html` around line 689 -- read it directly with e.g. `awk 'NR==688,NR==745' app-mockup-v2-poster.html | cut -c1-140` to avoid loading its embedded base64 image data into your context).
+- Desktop (~900px+) post-submit: flank mascots, topper-tag, and both sticky containers are all gone; only the small result mascot-row + side-by-side form/report-card show (this is the main bug this task exists to fix -- confirm mascot count is exactly 2, not 4).
+
+**Out of scope, disclosed deliberately:** the mockup's desktop composition distributes the 3 sticky notes one-per-flank-column (2 stacked in the left column, 1 in the right, next to their respective mascot) and moves the small result mascot-row to sit above the (smaller) title rather than beside the report card. Reproducing either exactly would require JS-driven conditional DOM placement across breakpoints (stickies) or relocating an already-reviewed-clean element (the result mascot-row) -- disproportionate risk for a cosmetic-only difference. This task's job is the two functional fixes above (genuine flanking, and full chrome hiding on submit); leave sticky placement and the result mascot-row's position exactly as they are today.
+
+- [ ] **Step 5: Run the full test suite and commit**
+
+```bash
+cd "C:\Users\Shreena\SharmaJiKaBeta"
+npm test
+git add index.html style.css
+git commit -m "Desktop: genuinely flank the form with mascots; hide all pre-submit chrome on submit
+
+Final whole-branch review found .desktop-flank never actually
+contained the form (mascots stacked above it instead of flanking it),
+and that submitting never hid any pre-submit chrome (.mascot-solo,
+the flank mascots + topper-tag, both sticky containers) -- it stayed
+on screen next to the new result content on both breakpoints.
+
+#result-row now nests inside .desktop-flank as its middle child;
+display:contents keeps mobile's layout byte-for-byte unchanged while
+letting >=900px turn .desktop-flank into a real 3-column flex row.
+A new unconditional body:has(#result-row.has-result) rule hides the
+leftover chrome on submit -- :has() reaches across the sibling
+relationships a .has-result descendant-selector could not (the same
+trap Task 9 hit once already).
+
+Part of the poster/mascot visual pivot: docs/superpowers/specs/2026-08-24-poster-mascot-pivot-design.md"
+```
+
+---
+
+## Task 13: Final-review bug bundle (PNG capture, legibility, a11y, small drift)
+
+**Added post-hoc**, same origin as Task 12 -- five independent, small findings from the final whole-branch review, bundled into one task since none of them touch overlapping code.
+
+**Files:**
+- Modify: `cardRenderer.js` (`.edit-link` becomes a real `<button>`; stale comment fix)
+- Modify: `style.css` (`.consulting` legibility; `.edit-link` button reset; `.download-btn` size/padding/active-transform drift)
+- Modify: `app.js` (import ordering)
+
+**Interfaces:** none -- purely internal fixes, nothing new produced or consumed.
+
+- [ ] **Step 1: `.consulting` text is illegible against the new dark page background**
+
+No task in the original 11-task plan ever touched the Processing screen -- `.consulting` kept its pre-pivot cream-page color. In `style.css`, change:
+
+```css
+.consulting {
+  max-width: 480px;
+  width: 100%;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--ink-soft);
+  margin-top: 24px;
+}
+```
+
+to (only the `color` line changes -- match `.poster-tagline`'s existing light color, already proven legible on this background):
+
+```css
+.consulting {
+  max-width: 480px;
+  width: 100%;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: #d9cdf0;
+  margin-top: 24px;
+}
+```
+
+(This is the minimal legibility fix, not the mockup's fuller `.consulting-block` card treatment with pulsing dots -- that's a bigger unscoped addition, not a bug fix, and was deliberately left out of "fix everything.")
+
+- [ ] **Step 2: Mobile PNG download captures the "← Edit answers" link**
+
+`cardRenderer.js`'s `downloadCard()` passes the whole card element to `html2canvas`, and `.edit-link` is inside that card -- at mobile widths it's visible (`display: inline-flex`) so it gets captured into the downloaded PNG, meaning the shareable artifact differs by viewport and has a UI affordance baked into it. In `cardRenderer.js`, find where `editLink` is created (around where `renderCard` builds the card, right after the stamp) and add one line right after it's created:
+
+```js
+  const editLink = addEl(card, 'div', { className: 'edit-link', text: '← Edit answers' });
+  editLink.setAttribute('data-html2canvas-ignore', 'true');
+  editLink.addEventListener('click', onEditAnswers);
+```
+
+- [ ] **Step 3: `.edit-link` should be a real, focusable button**
+
+Every other control in this app is a real `<button>` with the toggle/tile pattern's explicit focus-visible styling; `.edit-link` is a `<div>` with a click listener -- not focusable, no `role="button"`, no keyboard activation. In `cardRenderer.js`, change the same line from Step 2's `addEl(card, 'div', ...)` to a button:
+
+```js
+  const editLink = addEl(card, 'button', { className: 'edit-link', text: '← Edit answers' });
+  editLink.type = 'button';
+  editLink.setAttribute('data-html2canvas-ignore', 'true');
+  editLink.addEventListener('click', onEditAnswers);
+```
+
+In `style.css`, add a browser-default reset to the existing `.edit-link` rule (it's about to be a `<button>`, which carries default border/background/font styling the `<div>` version never had). Change:
+
+```css
+.edit-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+```
+
+to:
+
+```css
+.edit-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--ink-soft);
+  margin-bottom: 10px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+```
+
+- [ ] **Step 4: Stale comment in `cardRenderer.js`**
+
+The comment on `downloadBtn.disabled = true` (near the top of `buildActions`) still references a selector retired in Task 8. Find the line reading `dim alone (.card-actions button:disabled in style.css) -- a passive` and change `.card-actions button:disabled` to `.regenerate-btn:disabled` / `.download-btn:disabled` (the two selectors that actually exist in `style.css` today) -- rest of the comment's wording stays as-is.
+
+- [ ] **Step 5: `.download-btn` drift from the mockup (size, padding, active-transform)**
+
+In `style.css`, change the `.download-btn` rule from:
+
+```css
+.download-btn {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 4px;
+  border: none;
+  background: none;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+  box-shadow: none !important;
+}
+```
+
+to:
+
+```css
+.download-btn {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  border: none;
+  background: none;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+  box-shadow: none !important;
+  transform: none !important;
+}
+```
+
+(`font-size` 0.85rem -> 0.82rem matches the mockup; the unrequested `padding: 4px` is dropped since this is a text link, not a button, and never needed tap-target padding; `transform: none !important` stops it inheriting the shared sticker `:active` 2px-translate rule from earlier in the file -- a text link shouldn't nudge on press the way a real button does.)
+
+- [ ] **Step 6: Import ordering in `app.js`**
+
+`app.js:14` has `import roastBank from './roastBank.json' with { type: 'json' };` sitting after a `const` block, separated from the other two `import` statements at the top of the file. Move it up to be the third import, immediately after the existing two:
+
+```js
+import { generateRoast, validateInput, normalizeText } from './roastEngine.js';
+import { renderCard } from './cardRenderer.js';
+import roastBank from './roastBank.json' with { type: 'json' };
+```
+
+(Delete the old `import roastBank ...` line from its current position after the `const` block once it's moved up.)
+
+- [ ] **Step 7: Verify in Chrome and run the full suite**
+
+Submit the form on mobile (~390px, real iframe viewport, not `resize_window`) and confirm: the report card renders normally, "← Edit answers" is still clickable and still works (form reappears, values preserved), and it's still visually a plain text link (the button reset in Step 3 should make it indistinguishable from the old div). Click Download and confirm the PNG still saves correctly (can't visually verify the PNG's pixel content from here, but confirm no console error and the file-save flow completes). Then:
+
+```bash
+cd "C:\Users\Shreena\SharmaJiKaBeta"
+npm test
+git add cardRenderer.js style.css app.js
+git commit -m "Fix final-review bundle: PNG capture, consulting legibility, edit-link a11y, small drift
+
+Five independent findings from the final whole-branch review, bundled
+since none touch overlapping code: .consulting's pre-pivot text color
+was illegible against the new dark background (no task ever covered
+this screen); the mobile PNG download captured the edit-answers link
+because it wasn't marked data-html2canvas-ignore; that same link was
+a <div> with a click handler instead of a real, focusable <button>,
+unlike every other control in the app; a stale comment referenced a
+selector retired back in Task 8; and .download-btn had drifted from
+the mockup on font-size, an unrequested padding, and an inherited
+:active transform nudge a text link shouldn't have.
+
+Part of the poster/mascot visual pivot: docs/superpowers/specs/2026-08-24-poster-mascot-pivot-design.md"
+```
+
+---
+
+## Final verification (after all 13 tasks)
 
 - [ ] Run `npm test` one more time from a clean state -- all tests pass (original 44 + Task 4's 3 new sticky-pool-size assertions folded into the pool-size test + Task 11's 6 new no-repeat/previousResult tests).
 - [ ] In Chrome, do one full end-to-end pass at **mobile width (~390px)**: page loads with dark background, uncle mascot + poster title, 2 sticky notes, 2-column-collapsed-to-1-column form. Submit with an empty job field -- confirm the existing validation-error focus/border behavior still works (untouched by this plan). Fill it in and submit -- form swaps out, report card + both mascots + icons show in its place, confetti/stamp-glow from the prior gamified-refresh pass still fire. Click "Roast me again" several times -- no back-to-back exact repeats, confetti varies. Click "← Edit answers" -- form reappears with prior values intact. Click Download -- PNG saves correctly.
