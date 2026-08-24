@@ -100,6 +100,15 @@ function findPreviousClosing(previousResult, ctx) {
   return roastBank.closingRemarks.find((template) => interpolate(template, ctx) === previousResult.closingRemark);
 }
 
+// Only the `rival` side of the achievement row comes from a pool template --
+// `you` is the user's own typed achievement text, not a template match, so
+// (unlike findPreviousLine) this compares rival alone.
+function findPreviousAchievementReaction(previousResult, ctx) {
+  const prevRow = previousResult?.rows.find((r) => r.row === 'achievement');
+  if (!prevRow) return undefined;
+  return roastBank.achievementReaction.find((template) => interpolate(template, ctx) === prevRow.rival);
+}
+
 export function generateRoast(input, previousResult) {
   validateInput(input);
   const gender = normalizeGender(input.gender);
@@ -132,7 +141,7 @@ export function generateRoast(input, previousResult) {
   ];
 
   if (achievement) {
-    const reactionTemplate = pickRandom(roastBank.achievementReaction);
+    const reactionTemplate = pickRandom(roastBank.achievementReaction, findPreviousAchievementReaction(previousResult, ctx));
     rows.push({
       row: 'achievement',
       you: achievement,

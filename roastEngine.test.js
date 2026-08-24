@@ -253,6 +253,20 @@ test('generateRoast(input, previousResult) avoids repeating the exact closing re
   assert.equal(repeats, 0, `expected zero exact closing-remark repeats across 40 trials, got ${repeats}`);
 });
 
+test('generateRoast(input, previousResult) avoids repeating the exact achievement-reaction line back-to-back', () => {
+  let repeats = 0;
+  for (let i = 0; i < 40; i += 1) {
+    const first = generateRoast(baseInput);
+    const second = generateRoast(baseInput, first);
+    const firstReaction = rowByType(first, 'achievement');
+    const secondReaction = rowByType(second, 'achievement');
+    if (firstReaction.rival === secondReaction.rival) {
+      repeats += 1;
+    }
+  }
+  assert.equal(repeats, 0, `expected zero exact achievement-reaction repeats across 40 trials, got ${repeats}`);
+});
+
 test('generateRoast(input) with no previousResult behaves exactly as before (no crash, valid result)', () => {
   const result = generateRoast(baseInput, undefined);
   assert.equal(result.rows.length, 4);
