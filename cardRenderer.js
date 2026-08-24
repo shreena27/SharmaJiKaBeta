@@ -72,6 +72,7 @@ async function downloadCard(cardEl) {
 function buildActions(card, onRegenerate) {
   const actions = document.createElement('div');
   actions.className = 'card-actions';
+  actions.setAttribute('data-html2canvas-ignore', 'true');
 
   const regenerateBtn = addEl(actions, 'button', { className: 'regenerate-btn', text: 'Roast me again 🔥' });
   regenerateBtn.type = 'button';
@@ -185,7 +186,7 @@ export function renderCard(container, result, onRegenerate, onEditAnswers) {
   card.appendChild(buildTable(result));
   addEl(card, 'p', { className: 'closing-remark', text: result.closingRemark });
   const { actions, downloadBtn } = buildActions(card, onRegenerate);
-  container.appendChild(actions);
+  card.appendChild(actions);
 
   // Force a reflow before adding the animation class so the browser
   // registers the pre-animation state (opacity 0) instead of skipping
