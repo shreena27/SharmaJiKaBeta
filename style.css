@@ -653,7 +653,7 @@ body {
 .stamp-emoji {
   position: absolute;
   top: 8px;
-  right: 92px;
+  right: 100px;
   font-size: 1.3rem;
   transform: rotate(-8deg);
 }
