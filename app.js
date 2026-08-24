@@ -91,15 +91,22 @@ function tryGenerateRoast(input, previousResult) {
   }
 }
 
-let lastInput = null;
 let lastResult = null;
 
-// Re-rolls a new roast for the same inputs, instantly -- no fake delay
-// beat here. That beat earns its keep once, building anticipation for a
-// first-time reveal; replaying it on every "Roast me again" tap would
-// just be friction on a loop that's supposed to feel fast and frictionless.
+// Re-rolls a new roast, instantly -- no fake delay beat here. That beat
+// earns its keep once, building anticipation for a first-time reveal;
+// replaying it on every "Roast me again" tap would just be friction on
+// a loop that's supposed to feel fast and frictionless.
+//
+// Reads the form fresh on every call rather than reusing whatever input
+// produced the current result: on desktop the form stays visible and
+// editable after a result appears (Task 9), so a visitor can change a
+// field and tap "Roast me again" without ever touching the "Roast me"
+// submit button -- reusing a stale input would silently ignore that
+// edit and roast against values no longer showing on screen.
 function regenerate() {
-  const result = tryGenerateRoast(lastInput, lastResult);
+  const input = readInput();
+  const result = tryGenerateRoast(input, lastResult);
   if (!result) return;
   lastResult = result;
   renderCard(resultEl, result, regenerate, editAnswers);
@@ -136,7 +143,6 @@ form.addEventListener('submit', (event) => {
       finish();
       return;
     }
-    lastInput = input;
     lastResult = result;
     resultRowEl.classList.add('has-result');
     renderCard(resultEl, result, regenerate, editAnswers);
