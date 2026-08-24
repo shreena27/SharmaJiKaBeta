@@ -170,11 +170,13 @@ function spawnConfetti(container, card, reducedMotion) {
 // fall out of sync. `onRegenerate` is called (no arguments) when the user
 // taps "Roast me again"; the caller owns re-running generation and calling
 // renderCard again -- this module has no dependency on roastEngine.js.
-export function renderCard(container, result, onRegenerate) {
+export function renderCard(container, result, onRegenerate, onEditAnswers) {
   container.textContent = '';
 
   const card = addEl(container, 'div', { className: 'report-card' });
   const stamp = addEl(card, 'div', { className: 'stamp', text: STAMP_TEXT });
+  const editLink = addEl(card, 'div', { className: 'edit-link', text: '← Edit answers' });
+  editLink.addEventListener('click', onEditAnswers);
   addEl(card, 'div', { className: 'stamp-emoji', text: '😂' });
   addEl(card, 'h2', { text: '📋 Report Card' });
   addEl(card, 'p', { className: 'subtitle', text: `You vs. ${result.rivalLabel}` });

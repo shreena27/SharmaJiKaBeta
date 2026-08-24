@@ -186,6 +186,76 @@ body {
   width: 84px;
 }
 
+/* ---------- same-screen result layout ---------- */
+
+.result-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.result-panel {
+  width: 100%;
+  max-width: 480px;
+}
+
+#result:empty {
+  display: none;
+}
+
+#result-mascots {
+  display: none;
+}
+
+.has-result #result-mascots {
+  display: flex;
+}
+
+.has-result #form-panel {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .has-result .result-row {
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 24px;
+    max-width: 1040px;
+  }
+
+  .has-result #form-panel {
+    display: block;
+    flex: 1 1 480px;
+  }
+
+  .has-result .result-panel {
+    flex: 1 1 480px;
+  }
+}
+
+.edit-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.edit-link:hover {
+  color: var(--ink);
+}
+
+@media (min-width: 900px) {
+  .edit-link {
+    display: none;
+  }
+}
+
 /* ---------- sticky notes ---------- */
 
 .sticky {

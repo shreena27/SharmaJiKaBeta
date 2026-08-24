@@ -48,6 +48,7 @@ const achievementCountEl = document.getElementById('achievement-count');
 const achievementMaxLength = achievementInput.maxLength;
 const consultingEl = document.getElementById('consulting');
 const resultEl = document.getElementById('result');
+const resultRowEl = document.getElementById('result-row');
 
 function readInput() {
   const data = new FormData(form);
@@ -74,6 +75,15 @@ function finish() {
   resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+function editAnswers() {
+  resultRowEl.classList.remove('has-result');
+  formPanelHeadingScrollIntoView();
+}
+
+function formPanelHeadingScrollIntoView() {
+  document.getElementById('form-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
 // Shared by the submit handler and regenerate(): runs generateRoast and
 // renders an error in place of a result on failure, so both callers get
 // identical error handling from one place instead of two hand-copies.
@@ -95,7 +105,7 @@ let lastInput = null;
 function regenerate() {
   const result = tryGenerateRoast(lastInput);
   if (!result) return;
-  renderCard(resultEl, result, regenerate);
+  renderCard(resultEl, result, regenerate, editAnswers);
 }
 
 form.addEventListener('submit', (event) => {
@@ -130,7 +140,8 @@ form.addEventListener('submit', (event) => {
       return;
     }
     lastInput = input;
-    renderCard(resultEl, result, regenerate);
+    resultRowEl.classList.add('has-result');
+    renderCard(resultEl, result, regenerate, editAnswers);
     finish();
   }, REVEAL_DELAY_MS);
 });
