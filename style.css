@@ -264,18 +264,48 @@ body {
 
 /* ---------- form ---------- */
 
-form {
+.form-panel {
   width: 100%;
   max-width: 480px;
+}
+
+.card {
+  width: 100%;
   background: var(--paper);
   border: 2px solid var(--ink);
-  border-radius: 14px;
-  padding: 20px;
-  box-shadow: 6px 6px 0 var(--ink);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 6px 6px 0 var(--ink), 0 30px 50px rgba(0, 0, 0, 0.4);
+}
+
+.card h3 {
+  margin: 0 0 18px;
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+/* mobile card is too narrow for Gender+Job to share a row without
+   cramping the toggle buttons and clipping the job placeholder --
+   stack every field full-width by default; the 2-column pairing is a
+   desktop-only enhancement, added below */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px 14px;
+}
+
+@media (min-width: 900px) {
+  .form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.field-full {
+  grid-column: 1 / -1;
 }
 
 .field {
-  margin-bottom: 20px;
   border: none;
   padding: 0;
 }
@@ -329,6 +359,18 @@ form {
   height: 1px;
 }
 
+/* The <label> wrapping each input+span -- not .toggle-btn/.tile below --
+   is the actual CSS Grid item here, since it's the direct child of
+   .gender-toggle/.marital-grid. min-width:0 on .toggle-btn/.tile alone
+   doesn't reach the grid track sizing; without this rule too, a longer
+   label's content-based auto min-width still forces its 1fr track wider
+   than its sibling's (verified: "Beta (son)" vs "Beti (daughter)"
+   rendered at 84px vs 112px without this, ~98px/98px with it). */
+.gender-toggle label,
+.marital-grid label {
+  min-width: 0;
+}
+
 .gender-toggle .toggle-btn {
   display: flex;
   align-items: center;
@@ -340,6 +382,10 @@ form {
   cursor: pointer;
   background: #fff;
   text-align: center;
+  /* grid items default to a content-based min-width, so a longer label
+     can force its 1fr track wider than its sibling's -- min-width:0
+     lets both tracks split evenly and wrap instead */
+  min-width: 0;
 }
 
 .gender-toggle input:checked + .toggle-btn,
@@ -395,6 +441,7 @@ form {
   cursor: pointer;
   background: #fff;
   min-height: 56px;
+  min-width: 0;
 }
 
 /* Sticker-shadow system: hard, non-blurred offset shadow + a press-down
@@ -403,7 +450,7 @@ form {
    that didn't have it yet. */
 .gender-toggle .toggle-btn,
 .marital-grid .tile,
-button[type='submit'],
+.submit-btn,
 .regenerate-btn,
 .download-btn {
   box-shadow: 4px 4px 0 var(--ink);
@@ -412,7 +459,7 @@ button[type='submit'],
 
 .gender-toggle .toggle-btn:active,
 .marital-grid .tile:active,
-button[type='submit']:active,
+.submit-btn:active,
 .regenerate-btn:active,
 .download-btn:active {
   transform: translate(2px, 2px);
@@ -431,7 +478,7 @@ button[type='submit']:active,
   font-weight: 600;
 }
 
-button[type='submit'] {
+.submit-btn {
   display: block;
   width: 100%;
   padding: 14px;
@@ -445,15 +492,23 @@ button[type='submit'] {
 
 /* Shared with .regenerate-btn so the two visually-identical red buttons
    can't drift out of sync -- one declaration, not two copies. */
-button[type='submit'],
+.submit-btn,
 .regenerate-btn {
   background: var(--red);
   color: #fff;
 }
 
-button[type='submit']:hover,
+.submit-btn:hover,
 .regenerate-btn:hover {
   background: #942a24;
+}
+
+.form-warning {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  margin: 10px 0 0;
+  font-style: italic;
 }
 
 /* ---------- reveal beat ---------- */
