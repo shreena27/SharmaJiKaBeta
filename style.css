@@ -236,7 +236,7 @@ body {
   .result-row.has-result {
     flex-direction: row;
     justify-content: center;
-    align-items: flex-start;
+    align-items: stretch;
     gap: 24px;
     max-width: 1040px;
   }
@@ -250,13 +250,27 @@ body {
     flex: 1 1 480px;
   }
 
-  /* .report-card's 24px top margin exists to clear the small mascot row
-     that sits above it inside .result-panel on mobile -- on desktop that
-     mascot row lives elsewhere now (moved above the title, see
-     .mascot-row-title above), so .result-panel has nothing left above
-     the card and the margin just pushes it 24px below #form-panel's top,
-     misaligning the two side-by-side boxes. */
+  /* Report content varies in length (achievement provided or not, longer
+     vs. shorter roast lines) so the report card's natural height doesn't
+     reliably match the form's -- the form's own field set is fixed, so
+     it's the more stable reference. align-items:stretch above makes both
+     #form-panel and .result-panel exactly the row's height (set by
+     whichever is naturally taller); these three rules propagate that
+     stretched height down through each panel's single visible child so
+     the *cards themselves* -- not just their invisible flex-item
+     wrappers -- end up the same height, with any leftover space landing
+     inside the shorter card's own body rather than as exposed page
+     background below it. */
+  .has-result .card {
+    height: 100%;
+  }
+
+  .has-result #result {
+    height: 100%;
+  }
+
   .has-result .report-card {
+    height: 100%;
     margin-top: 0;
   }
 
