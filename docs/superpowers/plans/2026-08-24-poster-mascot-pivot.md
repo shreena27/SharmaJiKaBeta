@@ -1469,7 +1469,7 @@ In `style.css`, add this block right after the `.mascot-row .mascot` rule from T
 }
 
 @media (min-width: 900px) {
-  .has-result .result-row {
+  .result-row.has-result {
     flex-direction: row;
     justify-content: center;
     align-items: flex-start;
