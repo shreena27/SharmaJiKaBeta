@@ -186,7 +186,6 @@ test('every roast-bank bucket has at least 8 variants to avoid obvious repetitio
   assert.ok(roastBank.achievementReaction.length >= 8);
   assert.ok(roastBank.stickyWarning.length >= 8);
   assert.ok(roastBank.stickyMarathon.length >= 8);
-  assert.ok(roastBank.stickyFactsNotFeelings.length >= 8);
 });
 
 test('repeated calls stay within the valid pool (randomness sanity check)', () => {

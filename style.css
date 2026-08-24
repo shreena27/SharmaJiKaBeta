@@ -331,10 +331,6 @@ body:has(#result-row.has-result) #sticky-trailing {
   transform: rotate(-6deg);
 }
 
-.sticky.rot-r {
-  transform: rotate(5deg);
-}
-
 .sticky.rot-l2 {
   transform: rotate(-3deg);
 }
@@ -353,10 +349,6 @@ body:has(#result-row.has-result) #sticky-trailing {
   padding: 10px 10px 12px;
 }
 
-.stickies-mobile .sticky.facts-sticky {
-  display: none;
-}
-
 .sticky-trailing {
   display: flex;
   justify-content: center;
@@ -364,10 +356,6 @@ body:has(#result-row.has-result) #sticky-trailing {
 }
 
 @media (min-width: 900px) {
-  .stickies-mobile .sticky.facts-sticky {
-    display: block;
-  }
-
   .stickies-mobile .sticky {
     width: 148px;
     font-size: 0.82rem;

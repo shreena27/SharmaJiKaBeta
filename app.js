@@ -25,11 +25,6 @@ function renderStickyNotes() {
   warning.textContent = pickRandom(roastBank.stickyWarning);
   preEl.appendChild(warning);
 
-  const facts = document.createElement('div');
-  facts.className = 'sticky rot-r facts-sticky';
-  facts.textContent = pickRandom(roastBank.stickyFactsNotFeelings);
-  preEl.appendChild(facts);
-
   const marathon = document.createElement('div');
   marathon.className = 'sticky rot-l2';
   marathon.textContent = pickRandom(roastBank.stickyMarathon);
