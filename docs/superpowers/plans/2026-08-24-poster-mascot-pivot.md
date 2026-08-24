@@ -1066,10 +1066,11 @@ to:
 .submit-btn {
   display: block;
   width: 100%;
-  padding: 14px;
-  margin-top: 8px;
+  padding: 13px;
+  margin-top: 6px;
   font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-size: 1.1rem;
+  font-weight: 700;
   border: 2px solid var(--ink);
   border-radius: 10px;
   cursor: pointer;
@@ -1312,9 +1313,10 @@ to:
 .regenerate-btn {
   display: block;
   width: 100%;
-  padding: 14px;
+  padding: 13px;
   font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-size: 1.1rem;
+  font-weight: 700;
   border-radius: 10px;
   border: 2px solid var(--ink);
   cursor: pointer;
