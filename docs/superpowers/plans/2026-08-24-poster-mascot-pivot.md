@@ -2296,6 +2296,10 @@ to:
   .desktop-flank #result-row {
     flex: 0 1 480px;
   }
+
+  .desktop-flank #result-row.has-result {
+    flex: 0 1 1040px;
+  }
 }
 ```
 
