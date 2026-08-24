@@ -88,9 +88,9 @@ function formPanelHeadingScrollIntoView() {
 // Shared by the submit handler and regenerate(): runs generateRoast and
 // renders an error in place of a result on failure, so both callers get
 // identical error handling from one place instead of two hand-copies.
-function tryGenerateRoast(input) {
+function tryGenerateRoast(input, previousResult) {
   try {
-    return generateRoast(input);
+    return generateRoast(input, previousResult);
   } catch (error) {
     renderError(`Couldn't generate a roast: ${error.message}`);
     return null;
@@ -98,14 +98,16 @@ function tryGenerateRoast(input) {
 }
 
 let lastInput = null;
+let lastResult = null;
 
 // Re-rolls a new roast for the same inputs, instantly -- no fake delay
 // beat here. That beat earns its keep once, building anticipation for a
 // first-time reveal; replaying it on every "Roast me again" tap would
 // just be friction on a loop that's supposed to feel fast and frictionless.
 function regenerate() {
-  const result = tryGenerateRoast(lastInput);
+  const result = tryGenerateRoast(lastInput, lastResult);
   if (!result) return;
+  lastResult = result;
   renderCard(resultEl, result, regenerate, editAnswers);
 }
 
@@ -135,12 +137,13 @@ form.addEventListener('submit', (event) => {
 
   setTimeout(() => {
     consultingEl.classList.add('hidden');
-    const result = tryGenerateRoast(input);
+    const result = tryGenerateRoast(input, lastResult);
     if (!result) {
       finish();
       return;
     }
     lastInput = input;
+    lastResult = result;
     resultRowEl.classList.add('has-result');
     renderCard(resultEl, result, regenerate, editAnswers);
     finish();

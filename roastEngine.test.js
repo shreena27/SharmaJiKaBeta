@@ -198,3 +198,70 @@ test('repeated calls stay within the valid pool (randomness sanity check)', () =
   }
   assert.ok(seen.size > 1, 'expected more than one distinct career line across 30 calls');
 });
+
+test('generateRoast(input, previousResult) avoids repeating the exact career line back-to-back', () => {
+  let repeats = 0;
+  for (let i = 0; i < 40; i += 1) {
+    const first = generateRoast(baseInput);
+    const second = generateRoast(baseInput, first);
+    const firstCareer = rowByType(first, 'career');
+    const secondCareer = rowByType(second, 'career');
+    if (firstCareer.rival === secondCareer.rival && firstCareer.you === secondCareer.you) {
+      repeats += 1;
+    }
+  }
+  assert.equal(repeats, 0, `expected zero exact career repeats across 40 trials, got ${repeats}`);
+});
+
+test('generateRoast(input, previousResult) avoids repeating the exact age-achievement line back-to-back', () => {
+  let repeats = 0;
+  for (let i = 0; i < 40; i += 1) {
+    const first = generateRoast(baseInput);
+    const second = generateRoast(baseInput, first);
+    const firstAge = rowByType(first, 'ageAchievement');
+    const secondAge = rowByType(second, 'ageAchievement');
+    if (firstAge.rival === secondAge.rival && firstAge.you === secondAge.you) {
+      repeats += 1;
+    }
+  }
+  assert.equal(repeats, 0, `expected zero exact ageAchievement repeats across 40 trials, got ${repeats}`);
+});
+
+test('generateRoast(input, previousResult) avoids repeating the exact marital-status line back-to-back', () => {
+  let repeats = 0;
+  for (let i = 0; i < 40; i += 1) {
+    const first = generateRoast(baseInput);
+    const second = generateRoast(baseInput, first);
+    const firstMarital = rowByType(first, 'maritalStatus');
+    const secondMarital = rowByType(second, 'maritalStatus');
+    if (firstMarital.rival === secondMarital.rival && firstMarital.you === secondMarital.you) {
+      repeats += 1;
+    }
+  }
+  assert.equal(repeats, 0, `expected zero exact maritalStatus repeats across 40 trials, got ${repeats}`);
+});
+
+test('generateRoast(input, previousResult) avoids repeating the exact closing remark back-to-back', () => {
+  let repeats = 0;
+  for (let i = 0; i < 40; i += 1) {
+    const first = generateRoast(baseInput);
+    const second = generateRoast(baseInput, first);
+    if (first.closingRemark === second.closingRemark) {
+      repeats += 1;
+    }
+  }
+  assert.equal(repeats, 0, `expected zero exact closing-remark repeats across 40 trials, got ${repeats}`);
+});
+
+test('generateRoast(input) with no previousResult behaves exactly as before (no crash, valid result)', () => {
+  const result = generateRoast(baseInput, undefined);
+  assert.equal(result.rows.length, 4);
+  assert.equal(typeof result.closingRemark, 'string');
+});
+
+test('generateRoast still returns a valid result even when previousResult is from a completely different input (gender switch)', () => {
+  const first = generateRoast({ ...baseInput, gender: 'beta' });
+  const second = generateRoast({ ...baseInput, gender: 'beti' }, first);
+  assert.equal(second.rivalLabel, 'Sharma Ji Ki Beti');
+  assert.equal(second.rows.length, 4);
+});

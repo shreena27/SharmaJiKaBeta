@@ -23,8 +23,16 @@ export function normalizeText(value) {
   return (value ?? '').trim();
 }
 
-function pickRandom(pool) {
-  return pool[Math.floor(Math.random() * pool.length)];
+function pickRandom(pool, exclude) {
+  const choice = pool[Math.floor(Math.random() * pool.length)];
+  // A pool with 8+ variants makes a second collision vanishingly
+  // unlikely, so one retry (not a full shuffle-bag) is enough. If the
+  // retry also collides, we just accept it rather than looping forever
+  // on a pathologically small pool.
+  if (exclude !== undefined && choice === exclude && pool.length > 1) {
+    return pickRandom(pool, undefined);
+  }
+  return choice;
 }
 
 const TOKEN_PATTERN = /\{job\}|\{age\}|\{addr\}|\{rival\}/g;
@@ -67,7 +75,28 @@ export function validateInput(input) {
   }
 }
 
-export function generateRoast(input) {
+// previousResult stores *rendered* rival/you text (tokens already
+// interpolated), but pickRandom's excluded-value check needs the exact
+// pool entry (template object) to exclude. Re-interpolating each pool
+// candidate with *this* call's ctx and comparing against the previous
+// call's rendered text answers the right question -- "would picking
+// this template again produce the exact same visible output as last
+// time" -- correctly regardless of whether a line's tokens live in its
+// rival field, its you field, or both (e.g. the ageAchievement line
+// "By {age}, had a flat..." has a token in rival, not just you; a raw
+// pre-interpolation text match would miss a repeat of that specific line).
+function findPreviousLine(pool, previousResult, rowName, ctx) {
+  const prevRow = previousResult?.rows.find((r) => r.row === rowName);
+  if (!prevRow) return undefined;
+  return pool.find((line) => interpolate(line.rival, ctx) === prevRow.rival && interpolate(line.you, ctx) === prevRow.you);
+}
+
+function findPreviousClosing(previousResult, ctx) {
+  if (!previousResult) return undefined;
+  return roastBank.closingRemarks.find((template) => interpolate(template, ctx) === previousResult.closingRemark);
+}
+
+export function generateRoast(input, previousResult) {
   validateInput(input);
   const gender = normalizeGender(input.gender);
   const name = normalizeText(input.name);
@@ -80,16 +109,17 @@ export function generateRoast(input) {
   };
 
   const careerPool = roastBank.career[gender];
-  const careerLine = pickRandom(careerPool);
+  const careerLine = pickRandom(careerPool, findPreviousLine(careerPool, previousResult, 'career', ctx));
 
   const bracket = ageBracket(input.age);
-  const ageLine = pickRandom(roastBank.ageAchievement[gender][bracket]);
+  const ageAchievementPool = roastBank.ageAchievement[gender][bracket];
+  const ageLine = pickRandom(ageAchievementPool, findPreviousLine(ageAchievementPool, previousResult, 'ageAchievement', ctx));
 
   // Unlike ageBracket() (always returns one of 3 known keys), maritalStatus
   // comes straight from the caller with no normalizing function, so an
   // unrecognized value is a real, reachable case — hence the fallback here.
   const maritalPool = roastBank.maritalStatus[gender][input.maritalStatus] ?? roastBank.wildcard;
-  const maritalLine = pickRandom(maritalPool);
+  const maritalLine = pickRandom(maritalPool, findPreviousLine(maritalPool, previousResult, 'maritalStatus', ctx));
 
   const rows = [
     buildRow('career', careerLine, ctx),
@@ -106,7 +136,7 @@ export function generateRoast(input) {
     });
   }
 
-  const closingTemplate = pickRandom(roastBank.closingRemarks);
+  const closingTemplate = pickRandom(roastBank.closingRemarks, findPreviousClosing(previousResult, ctx));
 
   return {
     rivalLabel: GENDER[gender].label,
