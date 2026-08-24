@@ -236,7 +236,7 @@ body {
   .result-row.has-result {
     flex-direction: row;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
     gap: 24px;
     max-width: 1040px;
   }
