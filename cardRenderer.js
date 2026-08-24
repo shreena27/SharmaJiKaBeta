@@ -5,6 +5,13 @@ const ROW_LABELS = {
   achievement: 'Your Achievement'
 };
 
+const ROW_ICONS = {
+  career: '💼',
+  ageAchievement: '🎂',
+  maritalStatus: '❤️',
+  achievement: '🏆'
+};
+
 const STAMP_TEXT = 'NEEDS\nIMPROVEMENT';
 const DOWNLOAD_LABEL = 'Download';
 const PREPARING_LABEL = 'Get ready…';
@@ -37,7 +44,9 @@ function buildTable(result) {
   const tbody = addEl(table, 'tbody');
   for (const row of result.rows) {
     const tr = addEl(tbody, 'tr');
-    addEl(tr, 'td', { className: 'subject', text: ROW_LABELS[row.row] ?? row.row });
+    const icon = ROW_ICONS[row.row];
+    const label = ROW_LABELS[row.row] ?? row.row;
+    addEl(tr, 'td', { className: 'subject', text: icon ? `${icon} ${label}` : label });
     addEl(tr, 'td', { className: 'rival-cell', text: row.rival });
     addEl(tr, 'td', { className: 'you-cell', text: row.you });
   }
@@ -166,7 +175,8 @@ export function renderCard(container, result, onRegenerate) {
 
   const card = addEl(container, 'div', { className: 'report-card' });
   const stamp = addEl(card, 'div', { className: 'stamp', text: STAMP_TEXT });
-  addEl(card, 'h2', { text: 'Report Card' });
+  addEl(card, 'div', { className: 'stamp-emoji', text: '😂' });
+  addEl(card, 'h2', { text: '📋 Report Card' });
   addEl(card, 'p', { className: 'subtitle', text: `You vs. ${result.rivalLabel}` });
   card.appendChild(buildTable(result));
   addEl(card, 'p', { className: 'closing-remark', text: result.closingRemark });
